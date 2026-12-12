@@ -1,0 +1,5 @@
+empty_line = str(Line(mode=self.mode))
+exit((
+    [empty_line * self.before] + self.content_lines + [empty_line * self.after]
+))
+

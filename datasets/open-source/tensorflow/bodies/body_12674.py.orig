@@ -1,0 +1,5 @@
+"""Computes A^H * (A*A^H + l2_regularizer)^{-1} * rhs."""
+chol = _RegularizedGramianCholesky(
+    matrix, l2_regularizer=l2_regularizer, first_kind=False)
+exit(math_ops.matmul(matrix, cholesky_solve(chol, rhs), adjoint_a=True))
+

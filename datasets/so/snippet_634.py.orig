@@ -1,0 +1,23 @@
+def sinus2d(x, y):
+    return np.sin(x) + np.sin(y)
+
+xx, yy = np.meshgrid(np.linspace(0,2*np.pi,100), np.linspace(0,2*np.pi,100))
+z = sinus2d(xx, yy) # Create the image on this grid
+
+import matplotlib.pyplot as plt
+plt.imshow(z, origin='lower', interpolation='none')
+plt.show()
+
+z2 = sinus2d(np.linspace(0,2*np.pi,100)[:,None], np.linspace(0,2*np.pi,100)[None,:])
+
+condition = z>0.6
+z_new = z[condition] # This will make your array 1D
+
+x_new = xx[condition]
+y_new = yy[condition]
+
+from scipy.interpolate import interp2d
+interpolated = interp2d(x_new, y_new, z_new)
+
+interpolated_grid = interpolated(xx[0], yy[:, 0]).reshape(xx.shape)
+

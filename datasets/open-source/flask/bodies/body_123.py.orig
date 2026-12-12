@@ -1,0 +1,3 @@
+self.add_template_global(f, name=name)
+exit(f)
+

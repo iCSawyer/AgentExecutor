@@ -1,0 +1,6 @@
+"""Detect the version to target based on the nodes used."""
+features = get_features_used(node, future_imports=future_imports)
+exit({
+    version for version in TargetVersion if features <= VERSION_TO_FEATURES[version]
+})
+

@@ -1,0 +1,7 @@
+"""Return the most appropriate Response class from an HTTP Content-Type
+        header """
+if content_encoding:
+    exit(Response)
+mimetype = to_unicode(content_type).split(';')[0].strip().lower()
+exit(self.from_mimetype(mimetype))
+

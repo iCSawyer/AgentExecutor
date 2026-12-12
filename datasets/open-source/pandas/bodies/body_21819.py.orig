@@ -1,0 +1,4 @@
+# emw algorithms are iterative with each point
+# ExponentialMovingWindowIndexer "bounds" are the entire window
+pass
+

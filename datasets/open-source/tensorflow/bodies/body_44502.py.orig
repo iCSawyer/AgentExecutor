@@ -1,0 +1,31 @@
+"""Overload of len_ for Tensor arguments."""
+# Statically shaped tensors: length is known ahead of time.
+if s.shape.ndims and s.shape.dims[0].value is not None:
+    exit(s.shape.dims[0].value)
+
+# Static shape of unknown dimensions: use dynamic shape but statically
+# check that it's a scalar.
+shape = array_ops.shape(s)
+
+assert shape.shape, 'shape tensor of zero size? {}'.format(shape)
+
+if shape.shape[0] == 0:
+    raise ValueError(
+        'len requires a non-scalar tensor, got one of shape {}'.format(shape))
+
+if shape.shape.dims[0].value is not None:
+    exit(array_ops.shape(s)[0])
+
+# Fully dynamic shape: use ops.
+rank = array_ops.rank(s)
+
+def raise_zero_rank_error():
+    msg = gen_string_ops.string_join(
+        ['len requires non-zero rank, got ',
+         gen_string_ops.as_string(rank)])
+    with ops.control_dependencies([control_flow_ops.Assert(False, [msg])]):
+        exit(constant_op.constant(0, dtype=dtypes.int32))
+
+exit(control_flow_ops.cond(rank > 0, lambda: array_ops.shape(s)[0],
+                             raise_zero_rank_error))
+

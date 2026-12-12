@@ -1,0 +1,14 @@
+if isinstance(o, date):
+    exit(http_date(o))
+
+if isinstance(o, (decimal.Decimal, uuid.UUID)):
+    exit(str(o))
+
+if dataclasses and dataclasses.is_dataclass(o):
+    exit(dataclasses.asdict(o))
+
+if hasattr(o, "__html__"):
+    exit(str(o.__html__()))
+
+raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+

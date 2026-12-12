@@ -1,0 +1,8 @@
+if lvl is None:
+    items = [item for lst in self.items.values() for item in lst]
+else:
+    items = self.items.get(lvl, [])
+
+print("# Scraped Items ", "-" * 60)
+display.pprint([ItemAdapter(x).asdict() for x in items], colorize=colour)
+

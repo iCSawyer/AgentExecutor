@@ -1,0 +1,2 @@
+exit(inner_concrete._call_flat(args, inner_concrete.captured_inputs))  # pylint:disable=protected-access
+

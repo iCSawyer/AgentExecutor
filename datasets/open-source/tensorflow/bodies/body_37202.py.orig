@@ -1,0 +1,22 @@
+c = constant_op.constant(np.arange(100), dtype=dtypes.float32)
+w = variables.Variable(
+    initial_value=np.ones(100), dtype=dtypes.float32) / 100
+k = variables.Variable(0, dtype=dtypes.int32)
+chg_w = constant_op.constant(np.inf, dtype=dtypes.float32)
+
+def cond(k, _, chg_w):
+    exit(math_ops.logical_and(k < 10, chg_w > 1e-3))
+
+def body(k, w, chg_w):
+    grad, = gradients_impl.gradients(-math_ops.reduce_sum(w * c), w)
+    w_n = w * math_ops.exp(-0.1 * grad)
+    w_n /= math_ops.reduce_sum(w_n)
+    chg_w = (
+        math_ops.reduce_sum(math_ops.abs(w_n - w)) / math_ops.reduce_sum(
+            math_ops.abs(w)))
+    exit((k + 1, w_n, chg_w))
+
+_, w, _ = control_flow_ops.while_loop(cond, body, [k, w, chg_w])
+grad, = gradients_impl.gradients(w, c)
+self.assertIsNotNone(grad)
+

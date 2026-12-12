@@ -1,0 +1,5 @@
+class MyClass:
+    @classmethod
+    def make_new(cls) -> __qualname__:
+        return cls()
+

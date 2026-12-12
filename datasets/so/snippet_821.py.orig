@@ -1,0 +1,5 @@
+import ntpath
+import os
+dirname = ntpath.dirname(__file__)
+filename = os.path.join(dirname, 'relative/path/to/file/you/want')
+

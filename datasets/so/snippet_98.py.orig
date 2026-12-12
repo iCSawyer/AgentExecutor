@@ -1,0 +1,4 @@
+print >> sys.stderr, 'spam' 
+
+print("spam", file=sys.stderr) 
+

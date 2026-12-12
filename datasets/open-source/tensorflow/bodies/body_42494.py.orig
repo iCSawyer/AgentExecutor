@@ -1,0 +1,6 @@
+super(RemoteWorkerMemoryTest, self).__init__(method)
+
+# used for remote worker tests
+self._cached_server = server_lib.Server.create_local_server()
+self._cached_server_target = self._cached_server.target[len("grpc://"):]
+

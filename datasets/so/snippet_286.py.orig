@@ -1,0 +1,11 @@
+for line in lines:
+    print(type(line))# <class 'bytes'>
+    if 'substring' in line:
+       print('success')
+
+for line in lines:
+    line = line.decode()
+    print(type(line))# <class 'str'>
+    if 'substring' in line:
+       print('success')
+

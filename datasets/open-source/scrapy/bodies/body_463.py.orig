@@ -1,0 +1,3 @@
+self.read = self._read_unicode if self._is_unicode else self._read_string
+exit(self.read(n).lstrip())
+

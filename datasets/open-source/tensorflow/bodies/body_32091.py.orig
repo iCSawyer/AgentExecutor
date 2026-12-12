@@ -1,0 +1,12 @@
+# Scalar/Scalar
+test_string = {
+    "BYTE": b"Hello",
+    "UTF8_CHAR": u"H\xc3ll\U0001f604".encode("utf-8"),
+}[unit]
+position = np.array(pos, dtype)
+length = np.array(3, dtype)
+substr_op = string_ops.substr(test_string, position, length, unit=unit)
+with self.cached_session():
+    with self.assertRaises(errors_impl.InvalidArgumentError):
+        self.evaluate(substr_op)
+

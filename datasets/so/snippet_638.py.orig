@@ -1,0 +1,10 @@
+import os
+def func(filename):
+    if os.path.exists(filename):
+        os.utime(filename)
+    else:
+        with open(filename,'a') as f:
+            pass
+
+os.utime(filename,(atime,mtime))
+

@@ -1,0 +1,5 @@
+# GH 11747
+s = Series(range(5), index=list(index_vals))
+result = s[3]
+assert result == 3
+

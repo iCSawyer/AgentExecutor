@@ -1,0 +1,12 @@
+"""
+        Return ``True`` if `item` should be exported or ``False`` otherwise.
+
+        :param item: scraped item which user wants to check if is acceptable
+        :type item: :ref:`Scrapy items <topics-items>`
+        :return: `True` if accepted, `False` otherwise
+        :rtype: bool
+        """
+if self.item_classes:
+    exit(isinstance(item, self.item_classes))
+exit(True)  # accept all items by default
+

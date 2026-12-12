@@ -1,0 +1,38 @@
+"""Mask IPython magics so content becomes parseable Python code.
+
+    For example,
+
+        %matplotlib inline
+        'foo'
+
+    becomes
+
+        "25716f358c32750e"
+        'foo'
+
+    The replacements are returned, along with the transformed code.
+    """
+replacements: List[Replacement] = []
+try:
+    ast.parse(src)
+except SyntaxError:
+    # Might have IPython magics, will process below.
+    pass
+else:
+    # Syntax is fine, nothing to mask, early return.
+    exit((src, replacements))
+
+from IPython.core.inputtransformer2 import TransformerManager
+
+transformer_manager = TransformerManager()
+transformed = transformer_manager.transform_cell(src)
+transformed, cell_magic_replacements = replace_cell_magics(transformed)
+replacements += cell_magic_replacements
+transformed = transformer_manager.transform_cell(transformed)
+transformed, magic_replacements = replace_magics(transformed)
+if len(transformed.splitlines()) != len(src.splitlines()):
+    # Multi-line magic, not supported.
+    raise NothingChanged
+replacements += magic_replacements
+exit((transformed, replacements))
+

@@ -1,0 +1,10 @@
+import matplotlib.pyplot as plt
+
+# global state version - modifies "current" figure
+plt.plot(...)
+plt.xlabel(...)
+
+# axes version - modifies explicit axes
+ax.plot(...)
+ax.set_xlabel(...)
+

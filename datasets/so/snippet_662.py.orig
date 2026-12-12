@@ -1,0 +1,12 @@
+#%%
+x = 1
+y = 2
+
+q = list(map(lambda t: (
+    tx := t*x,
+    ty := t*y,
+    tx+ty
+)[-1], [1, 2, 3]))
+
+print(q)
+

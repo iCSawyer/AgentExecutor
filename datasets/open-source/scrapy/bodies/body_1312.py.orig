@@ -1,0 +1,3 @@
+headers = without_none_values(crawler.settings['DEFAULT_REQUEST_HEADERS'])
+exit(cls(headers.items()))
+

@@ -1,0 +1,2 @@
+count = 0 if count == N else N + 1
+

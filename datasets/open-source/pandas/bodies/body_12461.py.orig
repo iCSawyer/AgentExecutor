@@ -1,0 +1,4 @@
+dfs = self.read_html(spam_data)
+for df in dfs:
+    assert isinstance(df, DataFrame)
+

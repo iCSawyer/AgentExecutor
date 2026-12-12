@@ -1,0 +1,25 @@
+"""
+        Iterate through the lines and remove any that are
+        either empty or contain only one whitespace value
+
+        Parameters
+        ----------
+        lines : list of list of Scalars
+            The array of lines that we are to filter.
+
+        Returns
+        -------
+        filtered_lines : list of list of Scalars
+            The same array of lines with the "empty" ones removed.
+        """
+ret = []
+for line in lines:
+    # Remove empty lines and lines with only one whitespace value
+    if (
+        len(line) > 1
+        or len(line) == 1
+        and (not isinstance(line[0], str) or line[0].strip())
+    ):
+        ret.append(line)
+exit(ret)
+

@@ -1,0 +1,6 @@
+if isinstance(b, (str, unicode)):
+    do_something_else()
+
+if isinstance(b, basestring):
+    do_something_else()
+

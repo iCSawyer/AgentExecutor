@@ -1,0 +1,39 @@
+res = getattr(res, "asm8", res)
+
+if (
+    axis != 0
+    and hasattr(targ, "shape")
+    and targ.ndim
+    and targ.shape != res.shape
+):
+    res = np.split(res, [targ.shape[0]], axis=0)[0]
+
+try:
+    tm.assert_almost_equal(targ, res, check_dtype=check_dtype)
+except AssertionError:
+
+    # handle timedelta dtypes
+    if hasattr(targ, "dtype") and targ.dtype == "m8[ns]":
+        raise
+
+    # There are sometimes rounding errors with
+    # complex and object dtypes.
+    # If it isn't one of those, re-raise the error.
+    if not hasattr(res, "dtype") or res.dtype.kind not in ["c", "O"]:
+        raise
+    # convert object dtypes to something that can be split into
+    # real and imaginary parts
+    if res.dtype.kind == "O":
+        if targ.dtype.kind != "O":
+            res = res.astype(targ.dtype)
+        else:
+            cast_dtype = "c16" if hasattr(np, "complex128") else "f8"
+            res = res.astype(cast_dtype)
+            targ = targ.astype(cast_dtype)
+            # there should never be a case where numpy returns an object
+            # but nanops doesn't, so make that an exception
+    elif targ.dtype.kind == "O":
+        raise
+    tm.assert_almost_equal(np.real(targ), np.real(res), check_dtype=check_dtype)
+    tm.assert_almost_equal(np.imag(targ), np.imag(res), check_dtype=check_dtype)
+

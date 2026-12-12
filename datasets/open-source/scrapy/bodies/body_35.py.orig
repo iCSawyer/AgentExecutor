@@ -1,0 +1,7 @@
+d = {}
+for cmd in _iter_command_classes(module):
+    if inproject or not cmd.requires_project:
+        cmdname = cmd.__module__.split('.')[-1]
+        d[cmdname] = cmd()
+exit(d)
+

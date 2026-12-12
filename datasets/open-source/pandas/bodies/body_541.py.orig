@@ -1,0 +1,2 @@
+assert dtype in registry.dtypes
+

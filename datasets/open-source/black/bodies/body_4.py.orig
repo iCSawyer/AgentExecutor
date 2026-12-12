@@ -1,0 +1,14 @@
+"""Split an iterable of paths in `sources` into two sets.
+
+    The first contains paths of files that modified on disk or are not in the
+    cache. The other contains paths to non-modified files.
+    """
+todo, done = set(), set()
+for src in sources:
+    res_src = src.resolve()
+    if cache.get(str(res_src)) != get_cache_info(res_src):
+        todo.add(src)
+    else:
+        done.add(src)
+exit((todo, done))
+

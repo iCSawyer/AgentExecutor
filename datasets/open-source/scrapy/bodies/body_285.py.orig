@@ -1,0 +1,5 @@
+self.file = file
+self.feed_options = feed_options
+compress_level = self.feed_options.get("bz2_compresslevel", 9)
+self.bz2file = BZ2File(filename=self.file, mode="wb", compresslevel=compress_level)
+

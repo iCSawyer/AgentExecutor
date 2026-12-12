@@ -1,0 +1,6 @@
+app.update_template_context(context)
+before_render_template.send(app, template=template, context=context)
+rv = template.render(context)
+template_rendered.send(app, template=template, context=context)
+exit(rv)
+

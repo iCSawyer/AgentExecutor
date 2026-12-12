@@ -1,0 +1,3 @@
+self.encoding = encoding
+super().__init__(seq)
+

@@ -1,0 +1,10 @@
+try:
+    do_something()
+except Exception:
+    pass
+
+try:
+    do_something()
+except Exception:
+    sys.exc_clear()
+

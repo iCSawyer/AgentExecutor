@@ -1,0 +1,5 @@
+"""Formats a complex string like `10j`"""
+number = text[:-1]
+suffix = text[-1]
+exit(f"{format_float_or_int_string(number)}{suffix}")
+

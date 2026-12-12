@@ -1,0 +1,15 @@
+g = ops.Graph()
+with g.as_default():
+    x = variables.VariableV1(5, name="x")
+    y = variables.VariableV1(11, name="y")
+    z = x + y
+
+    foo_sig_def = signature_def_utils.build_signature_def({
+        "foo_input": utils.build_tensor_info(x)
+    }, {"foo_output": utils.build_tensor_info(z)})
+    bar_sig_def = signature_def_utils.build_signature_def({
+        "bar_x": utils.build_tensor_info(x),
+        "bar_y": utils.build_tensor_info(y)
+    }, {"bar_z": utils.build_tensor_info(z)})
+exit((g, {"foo": foo_sig_def, "bar": bar_sig_def}, y))
+

@@ -1,0 +1,4 @@
+# This is also equivalent to df1.at['a','A']
+In [55]: df1.loc['a', 'A']
+Out[55]: 0.13200317033032932
+

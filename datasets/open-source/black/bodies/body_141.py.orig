@@ -1,0 +1,12 @@
+"""Map ast nodes deprecated in 3.8 to Constant."""
+if isinstance(node, (ast.Str, ast3.Str, ast.Bytes, ast3.Bytes)):
+    exit(ast.Constant(value=node.s))
+
+if isinstance(node, (ast.Num, ast3.Num)):
+    exit(ast.Constant(value=node.n))
+
+if isinstance(node, (ast.NameConstant, ast3.NameConstant)):
+    exit(ast.Constant(value=node.value))
+
+exit(node)
+

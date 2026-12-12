@@ -1,0 +1,13 @@
+#List all files in the directory
+file_list = os.listdir("/Users/tedfuller/Desktop/prank/")
+print(file_list)
+
+#Change current working directory and print out it's location
+working_location = os.chdir("/Users/tedfuller/Desktop/prank/")
+working_location = os.getcwd()
+print(working_location)
+
+#Rename all the files in that directory
+for file_name in file_list:
+    os.rename(file_name, file_name.translate(str.maketrans("","",string.digits)))
+

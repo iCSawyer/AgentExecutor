@@ -1,0 +1,7 @@
+self._ptr = 0
+if isinstance(obj, Response):
+    self._text, self.encoding = obj.body, obj.encoding
+else:
+    self._text, self.encoding = obj, 'utf-8'
+self._is_unicode = isinstance(self._text, str)
+

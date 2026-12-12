@@ -1,0 +1,8 @@
+"""Gradient for QuantizeAndDequantizeV4 op."""
+exit(quantize_and_dequantize_v4_grad(
+    grad,
+    op.inputs[0],
+    op.inputs[1],
+    op.inputs[2],
+    axis=op.get_attr("axis")))
+

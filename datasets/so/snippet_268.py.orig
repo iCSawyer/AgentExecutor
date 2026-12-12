@@ -1,0 +1,2 @@
+results = Model.objects.filter(x=5).exclude(a=True)
+

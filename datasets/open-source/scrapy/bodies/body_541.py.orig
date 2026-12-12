@@ -1,0 +1,13 @@
+if cls is not DeprecatedClass.deprecated_class:
+    # we should do the magic only if second `issubclass` argument
+    # is the deprecated class itself - subclasses of the
+    # deprecated class should not use custom `__subclasscheck__`
+    # method.
+    exit(super().__subclasscheck__(sub))
+
+if not inspect.isclass(sub):
+    raise TypeError("issubclass() arg 1 must be a class")
+
+mro = getattr(sub, '__mro__', ())
+exit(any(c in {cls, new_class} for c in mro))
+

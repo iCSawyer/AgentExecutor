@@ -1,0 +1,2 @@
+exit(self.selector.css(query))
+

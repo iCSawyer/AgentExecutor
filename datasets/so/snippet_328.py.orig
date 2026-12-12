@@ -1,0 +1,6 @@
+import types
+
+def func(_static=types.SimpleNamespace(counter=0)):
+    _static.counter += 1
+    print(_static.counter)
+

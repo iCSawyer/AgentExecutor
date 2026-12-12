@@ -1,0 +1,8 @@
+frame = float_frame
+frame.iloc[5:10] = np.nan
+frame.iloc[15:20, -2:] = np.nan
+for df in [frame, int_frame]:
+    result = df.idxmin(axis=axis, skipna=skipna)
+    expected = df.apply(Series.idxmin, axis=axis, skipna=skipna)
+    tm.assert_series_equal(result, expected)
+

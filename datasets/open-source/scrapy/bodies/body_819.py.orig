@@ -1,0 +1,8 @@
+# Close this stream as gracefully as possible
+# If the associated request is initiated we reset this stream
+# else we directly call close() method
+if self.metadata['request_sent']:
+    self.reset_stream(StreamCloseReason.CANCELLED)
+else:
+    self.close(StreamCloseReason.CANCELLED)
+

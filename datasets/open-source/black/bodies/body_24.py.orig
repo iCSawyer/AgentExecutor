@@ -1,0 +1,16 @@
+"""Force parentheses between a unary op and a binary power:
+
+        -2 ** 8 -> -(2 ** 8)
+        """
+_operator, operand = node.children
+if (
+    operand.type == syms.power
+    and len(operand.children) == 3
+    and operand.children[1].type == token.DOUBLESTAR
+):
+    lpar = Leaf(token.LPAR, "(")
+    rpar = Leaf(token.RPAR, ")")
+    index = operand.remove() or 0
+    node.insert_child(index, Node(syms.atom, [lpar, operand, rpar]))
+exit(self.visit_default(node))
+

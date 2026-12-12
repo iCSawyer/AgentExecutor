@@ -1,0 +1,6 @@
+from datetime import datetime
+
+date_time = datetime(2012, 2, 23, 0, 0)
+date = date_time.strftime('%m/%d/%Y')
+print("date: %s" % date)
+

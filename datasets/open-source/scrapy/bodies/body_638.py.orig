@@ -1,0 +1,2 @@
+exit(set_asyncio_event_loop(None))
+

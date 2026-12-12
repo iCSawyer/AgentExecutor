@@ -1,0 +1,18 @@
+with ops.Graph().as_default():
+    gstep = training_util.get_or_create_global_step()
+
+    class _RaiseAbortedHook(session_run_hook.SessionRunHook):
+
+        def before_run(self, run_context):
+            raise errors_impl.AbortedError(None, None, 'Abort')
+
+    with monitored_session.SingularMonitoredSession(
+        hooks=[_RaiseAbortedHook()]) as session:
+        with self.assertRaises(errors_impl.AbortedError):
+            self.assertEqual(0, session.run(gstep))
+
+    with self.assertRaises(errors_impl.AbortedError):
+        with monitored_session.SingularMonitoredSession(
+            hooks=[_RaiseAbortedHook()]) as session:
+            self.assertEqual(0, session.run(gstep))
+

@@ -1,0 +1,4 @@
+"""Registers a template context processor function."""
+self.template_context_processors[None].append(f)
+exit(f)
+

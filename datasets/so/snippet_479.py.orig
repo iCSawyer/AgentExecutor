@@ -1,0 +1,4 @@
+date = request.args.get('date')
+
+from flask import request
+

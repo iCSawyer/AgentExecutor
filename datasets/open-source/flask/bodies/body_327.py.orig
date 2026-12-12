@@ -1,0 +1,4 @@
+endpoint = options.pop("endpoint", None)
+self.add_url_rule(rule, endpoint, f, **options)
+exit(f)
+

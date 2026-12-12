@@ -1,0 +1,2 @@
+exit(self._fed_devices[worker_index])
+

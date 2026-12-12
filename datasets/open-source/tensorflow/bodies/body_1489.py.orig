@@ -1,0 +1,62 @@
+@function.Defun(compiled=True)
+def CompiledFunction(x):
+    exit(math_ops.log(x))
+
+with session_lib.Session(config=NoRewriteSessionConfig()) as sess:
+    x = array_ops.placeholder(dtypes.float32)
+    y = CompiledFunction(x)
+
+    # The very first run of the cluster is always compiled (non-lazily).
+    run_metadata_for_first_run = config_pb2.RunMetadata()
+    sess.run(
+        y,
+        feed_dict={x: [2., 10., 19., 77., 100.]},
+        run_metadata=run_metadata_for_first_run,
+        options=config_pb2.RunOptions(
+            trace_level=config_pb2.RunOptions.FULL_TRACE))
+    self.assertTrue(
+        InLabels(
+            RunMetadataLabels(run_metadata_for_first_run), "_XlaCompile"))
+    self.assertTrue(
+        InLabels(RunMetadataLabels(run_metadata_for_first_run), "_XlaRun"))
+
+    run_metadata_before_warmup = config_pb2.RunMetadata()
+    sess.run(
+        y,
+        feed_dict={x: [2., 10.]},
+        run_metadata=run_metadata_before_warmup,
+        options=config_pb2.RunOptions(
+            trace_level=config_pb2.RunOptions.FULL_TRACE))
+    self.assertTrue(
+        InLabels(
+            RunMetadataLabels(run_metadata_before_warmup), "_XlaCompile"))
+    self.assertFalse(
+        InLabels(RunMetadataLabels(run_metadata_before_warmup), "_XlaRun"))
+
+    # We compile when we see the same shape a second time.
+
+    run_metadata_after_warmup = config_pb2.RunMetadata()
+    sess.run(
+        y,
+        feed_dict={x: [2., 10.]},
+        run_metadata=run_metadata_after_warmup,
+        options=config_pb2.RunOptions(
+            trace_level=config_pb2.RunOptions.FULL_TRACE))
+    self.assertTrue(
+        InLabels(RunMetadataLabels(run_metadata_after_warmup), "_XlaCompile"))
+    self.assertTrue(
+        InLabels(RunMetadataLabels(run_metadata_after_warmup), "_XlaRun"))
+
+    run_metadata_for_new_shape = config_pb2.RunMetadata()
+    sess.run(
+        y,
+        feed_dict={x: [2., 10., 12.]},
+        run_metadata=run_metadata_for_new_shape,
+        options=config_pb2.RunOptions(
+            trace_level=config_pb2.RunOptions.FULL_TRACE))
+    self.assertTrue(
+        InLabels(
+            RunMetadataLabels(run_metadata_for_new_shape), "_XlaCompile"))
+    self.assertFalse(
+        InLabels(RunMetadataLabels(run_metadata_for_new_shape), "_XlaRun"))
+

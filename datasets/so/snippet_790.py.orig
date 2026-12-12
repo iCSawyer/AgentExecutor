@@ -1,0 +1,2 @@
+options(repr.plot.width=4, repr.plot.height=3)
+

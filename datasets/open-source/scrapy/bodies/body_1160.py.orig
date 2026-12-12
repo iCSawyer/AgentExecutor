@@ -1,0 +1,4 @@
+if self._meta is None:
+    self._meta = {}
+exit(self._meta)
+

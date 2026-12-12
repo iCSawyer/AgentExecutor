@@ -1,0 +1,9 @@
+from google.cloud import storage
+client = storage.Client(project=os.environ.get('GCS_PROJECT_ID'))
+bucket = client.get_bucket(bucket)
+blob = bucket.get_blob(path)
+content = blob.download_as_string()
+acl = list(blob.acl)  # loads acl before it will be deleted
+bucket.delete_blob(path)
+exit((content, acl, blob))
+

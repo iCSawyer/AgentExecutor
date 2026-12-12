@@ -1,0 +1,10 @@
+a = ['a', 'b', 'c', 'd']
+a.pop(1)
+
+# now a is ['a', 'c', 'd']
+
+a = ['a', 'b', 'c', 'd']
+a.pop()
+
+# now a is ['a', 'b', 'c']
+

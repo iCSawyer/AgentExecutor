@@ -1,0 +1,13 @@
+10/3
+3
+# To get a floating point number from integer division:
+10.0/3
+3.3333333333333335
+float(10)/3
+3.3333333333333335
+
+10/3
+3.3333333333333335
+10//3
+3
+

@@ -1,0 +1,8 @@
+nv.validate_min((), kwargs)
+exit(masked_reductions.min(
+    self._data,
+    self._mask,
+    skipna=skipna,
+    axis=axis,
+))
+

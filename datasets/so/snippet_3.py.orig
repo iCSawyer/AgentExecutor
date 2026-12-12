@@ -1,0 +1,7 @@
+if conditionX:
+    print('yes')
+else:
+    print('nah')
+
+print('yes') if conditionX else print('nah')
+

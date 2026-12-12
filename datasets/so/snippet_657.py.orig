@@ -1,0 +1,5 @@
+import requests
+from ipywidgets import Image
+
+Image(value=requests.get('https://octodex.github.com/images/yaktocat.png').content)
+

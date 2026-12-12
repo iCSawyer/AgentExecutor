@@ -1,0 +1,16 @@
+super().__init__(dont_fail=True, **kwargs)
+if not self.encoding:
+    self.encoding = 'utf-8'
+self.include_headers_line = include_headers_line
+self.stream = io.TextIOWrapper(
+    file,
+    line_buffering=False,
+    write_through=True,
+    encoding=self.encoding,
+    newline='',  # Windows needs this https://github.com/scrapy/scrapy/issues/3034
+    errors=errors,
+)
+self.csv_writer = csv.writer(self.stream, **self._kwargs)
+self._headers_not_written = True
+self._join_multivalued = join_multivalued
+

@@ -1,0 +1,5 @@
+for batch_dims in [(), (3,)] + [(3, 2)] * (n < 10):
+    self._testSvdCorrectness(dtype, batch_dims + (n, n))
+    self._testSvdCorrectness(dtype, batch_dims + (2 * n, n))
+    self._testSvdCorrectness(dtype, batch_dims + (n, 2 * n))
+

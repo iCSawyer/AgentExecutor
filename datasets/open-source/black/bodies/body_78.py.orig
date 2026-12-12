@@ -1,0 +1,29 @@
+LL = line.leaves
+
+new_line = line.clone()
+new_line.comments = line.comments.copy()
+
+previous_idx = -1
+# We need to sort the indices, since string_idx and its matching
+# rpar_idx may not come in order, e.g. in
+# `("outer" % ("inner".join(items)))`, the "inner" string's
+# string_idx is smaller than "outer" string's rpar_idx.
+for idx in sorted(string_and_rpar_indices):
+    leaf = LL[idx]
+    lpar_or_rpar_idx = idx - 1 if leaf.type == token.STRING else idx
+    append_leaves(new_line, line, LL[previous_idx + 1 : lpar_or_rpar_idx])
+    if leaf.type == token.STRING:
+        string_leaf = Leaf(token.STRING, LL[idx].value)
+        LL[lpar_or_rpar_idx].remove()  # Remove lpar.
+        replace_child(LL[idx], string_leaf)
+        new_line.append(string_leaf)
+    else:
+        LL[lpar_or_rpar_idx].remove()  # This is a rpar.
+
+    previous_idx = idx
+
+# Append the leaves after the last idx:
+append_leaves(new_line, line, LL[idx + 1 :])
+
+exit(new_line)
+

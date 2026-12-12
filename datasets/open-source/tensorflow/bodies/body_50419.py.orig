@@ -1,0 +1,4 @@
+if dtype is None:
+    dtype = backend.floatx()
+exit(dtypes.as_dtype(dtype))
+

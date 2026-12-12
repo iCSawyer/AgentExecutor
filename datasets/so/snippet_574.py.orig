@@ -1,0 +1,10 @@
+mystring = 'Hello World, this should work!'
+find_all = lambda c,s: [x for x in range(c.find(s), len(c)) if c[x] == s]
+
+# s represents the search string
+# c represents the character string
+
+find_all(mystring,'o')    # will return all positions of 'o'
+
+[4, 7, 20, 26] 
+

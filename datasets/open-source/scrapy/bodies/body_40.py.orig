@@ -1,0 +1,13 @@
+_print_header(settings, inproject)
+print("Usage:")
+print("  scrapy <command> [options] [args]\n")
+print("Available commands:")
+cmds = _get_commands_dict(settings, inproject)
+for cmdname, cmdclass in sorted(cmds.items()):
+    print(f"  {cmdname:<13} {cmdclass.short_desc()}")
+if not inproject:
+    print()
+    print("  [ more ]      More commands available when run from project directory")
+print()
+print('Use "scrapy <command> -h" to see more info about a command')
+

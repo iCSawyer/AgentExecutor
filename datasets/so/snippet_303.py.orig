@@ -1,0 +1,19 @@
+# ✅ test multiple variables against single value using tuple
+
+if 'a' in (a, b, c):
+    print('value is stored in at least one of the variables')
+
+# ---------------------------------------------------------
+
+# ✅ test multiple variables against single value using tuple
+
+if 'a' in {a, b, c}:
+    print('value is stored in at least one of the variables')
+
+# ---------------------------------------------------------
+
+
+# ✅ test multiple variables against single value (OR operator chaining)
+if a == 'a' or b == 'a' or c == 'a':
+    print('value is stored in at least one of the variables')
+

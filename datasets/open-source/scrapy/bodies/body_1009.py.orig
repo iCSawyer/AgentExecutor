@@ -1,0 +1,10 @@
+super()._add_middleware(mw)
+if hasattr(mw, 'process_spider_input'):
+    self.methods['process_spider_input'].append(mw.process_spider_input)
+if hasattr(mw, 'process_start_requests'):
+    self.methods['process_start_requests'].appendleft(mw.process_start_requests)
+process_spider_output = self._get_async_method_pair(mw, 'process_spider_output')
+self.methods['process_spider_output'].appendleft(process_spider_output)
+process_spider_exception = getattr(mw, 'process_spider_exception', None)
+self.methods['process_spider_exception'].appendleft(process_spider_exception)
+

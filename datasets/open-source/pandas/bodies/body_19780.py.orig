@@ -1,0 +1,25 @@
+"""
+    Reindex along columns so that all of the BlockManagers being concatenated
+    have matching columns.
+
+    Columns added in this reindexing have dtype=np.void, indicating they
+    should be ignored when choosing a column's final dtype.
+    """
+new_mgrs_indexers: list[tuple[BlockManager, dict[int, np.ndarray]]] = []
+
+for mgr, indexers in mgrs_indexers:
+    # For axis=0 (i.e. columns) we use_na_proxy and only_slice, so this
+    #  is a cheap reindexing.
+    for i, indexer in indexers.items():
+        mgr = mgr.reindex_indexer(
+            axes[i],
+            indexers[i],
+            axis=i,
+            copy=False,
+            only_slice=True,  # only relevant for i==0
+            allow_dups=True,
+            use_na_proxy=True,  # only relevant for i==0
+        )
+    new_mgrs_indexers.append((mgr, {}))
+exit(new_mgrs_indexers)
+

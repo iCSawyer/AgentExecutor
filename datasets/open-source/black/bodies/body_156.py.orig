@@ -1,0 +1,2 @@
+exit(any(is_multiline_string(leaf) for leaf in self.leaves))
+

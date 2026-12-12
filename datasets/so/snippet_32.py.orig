@@ -1,0 +1,23 @@
+def somefunction(p):
+    a=p+1
+    b=p+2
+    c=-p
+    return a, b, c
+
+x, y, z = somefunction(w)
+
+def somefunction(a, b, c):
+    a = a * 2
+    b = b + a
+    c = a * b * c
+    return a, b, c
+
+x = 3
+y = 5
+z = 10
+print(F"Before : {x}, {y}, {z}")
+
+x, y, z = somefunction(x, y, z)
+
+print(F"After  : {x}, {y}, {z}")
+

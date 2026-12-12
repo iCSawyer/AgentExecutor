@@ -1,0 +1,10 @@
+if self._timeout_cl.active():
+    self._timeout_cl.cancel()
+    exit(result)
+# needed for HTTPS requests, otherwise _ResponseReader doesn't
+# receive connectionLost()
+if self._txresponse:
+    self._txresponse._transport.stopProducing()
+
+raise TimeoutError(f"Getting {url} took longer than {timeout} seconds.")
+

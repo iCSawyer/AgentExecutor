@@ -1,0 +1,3 @@
+def book_author(self):
+  return self.book.author
+

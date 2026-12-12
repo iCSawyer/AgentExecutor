@@ -1,0 +1,9 @@
+x0 = np.array([[1], [2]])
+input_path = os.path.join(test.get_temp_dir(), 'input.npz')
+np.savez(input_path, a=x0)
+input_str = 'x=' + input_path + '[a];y=' + input_path
+feed_dict = saved_model_cli.load_inputs_from_input_arg_string(
+    input_str, '', '')
+self.assertTrue(np.all(feed_dict['x'] == x0))
+self.assertTrue(np.all(feed_dict['y'] == x0))
+

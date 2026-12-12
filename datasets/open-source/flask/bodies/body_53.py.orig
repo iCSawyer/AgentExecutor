@@ -1,0 +1,2 @@
+state.app.jinja_env.globals[name or f.__name__] = f
+

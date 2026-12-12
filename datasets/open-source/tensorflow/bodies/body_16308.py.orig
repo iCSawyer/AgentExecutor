@@ -1,0 +1,4 @@
+receiver = np.random.randint(0, len(devices))
+with ops.device(devices[receiver]):
+    exit([nccl_fun(_DeviceTensors(tensors, devices))])
+

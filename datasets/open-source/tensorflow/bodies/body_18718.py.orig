@@ -1,0 +1,15 @@
+with self.assertRaises(ValueError):
+    shape = (3, 4, 5)
+    self._range_test(
+        init_ops_v2.Identity(),
+        shape=shape,
+        target_mean=1. / shape[0],
+        target_max=1.)
+
+shape = (3, 3)
+self._range_test(
+    init_ops_v2.Identity(),
+    shape=shape,
+    target_mean=1. / shape[0],
+    target_max=1.)
+

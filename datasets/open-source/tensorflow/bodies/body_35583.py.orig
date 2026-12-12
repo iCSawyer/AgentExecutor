@@ -1,0 +1,10 @@
+# Stateless ops should produce the same result on CPUs and GPUs.
+_, stateless_op, _ = case
+
+with ops.device('CPU'):
+    result_cpu = stateless_op(seed=seed)
+
+with ops.device(get_device().name):
+    result_gpu = stateless_op(seed=seed)
+    self.assertAllClose(result_cpu, result_gpu)
+

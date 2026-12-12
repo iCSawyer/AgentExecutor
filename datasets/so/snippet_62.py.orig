@@ -1,0 +1,7 @@
+foo = ['a', 'b', 'c', 'd', 'e']
+number_of_samples = 1
+
+random_items = random.sample(population=foo, k=number_of_samples)
+
+random_items = random.choices(population=foo, k=number_of_samples)
+

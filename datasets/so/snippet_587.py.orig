@@ -1,0 +1,4 @@
+a = None
+if condition:
+    a = 42
+

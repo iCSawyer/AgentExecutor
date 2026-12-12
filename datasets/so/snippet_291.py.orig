@@ -1,0 +1,4 @@
+if (cond1 == 'val1' and cond2 == 'val2' and
+    cond3 == 'val3' and cond4 == 'val4'):
+        do_something
+

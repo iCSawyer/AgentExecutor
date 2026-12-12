@@ -1,0 +1,3 @@
+with open("foo", "a") as f:
+    f.write("cool beans...")
+

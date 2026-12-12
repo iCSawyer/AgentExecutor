@@ -1,0 +1,9 @@
+import os 
+
+def bash(command):
+    output = os.popen(command).read()
+    return output
+
+print_me = bash('ls -l')
+print(print_me)
+

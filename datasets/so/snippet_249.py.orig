@@ -1,0 +1,3 @@
+my_map = { 'a': 1, 'b':2 }
+dict(map(reversed, my_map.items()))
+

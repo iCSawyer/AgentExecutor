@@ -1,0 +1,3 @@
+"""Create a tagger for the given serializer."""
+self.serializer = serializer
+

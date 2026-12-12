@@ -1,0 +1,6 @@
+larry = constant_op.constant([])
+curly = constant_op.constant([])
+with ops.control_dependencies([check_ops.assert_near(larry, curly)]):
+    out = array_ops.identity(larry)
+self.evaluate(out)
+

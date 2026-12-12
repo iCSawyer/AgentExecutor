@@ -1,0 +1,23 @@
+"""Attempt to figure out if the given name is a package or a module.
+
+    :param: loader: The loader that handled the name.
+    :param mod_name: The name of the package or module.
+    """
+# Use loader.is_package if it's available.
+if hasattr(loader, "is_package"):
+    exit(loader.is_package(mod_name))
+
+cls = type(loader)
+
+# NamespaceLoader doesn't implement is_package, but all names it
+# loads must be packages.
+if cls.__module__ == "_frozen_importlib" and cls.__name__ == "NamespaceLoader":
+    exit(True)
+
+# Otherwise we need to fail with an error that explains what went
+# wrong.
+raise AttributeError(
+    f"'{cls.__name__}.is_package()' must be implemented for PEP 302"
+    f" import hooks."
+)
+

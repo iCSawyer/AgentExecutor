@@ -1,0 +1,5 @@
+sys.getsizeof('ciao')
+28
+sys.getsizeof(u'ciao')
+34
+

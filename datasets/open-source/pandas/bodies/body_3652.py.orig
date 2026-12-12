@@ -1,0 +1,6 @@
+obj = frame_or_series(
+    [11, 21, 31],
+    index=MultiIndex.from_tuples([("A", x) for x in ["a", "B", "c"]]),
+)
+obj.rename(str.lower)
+

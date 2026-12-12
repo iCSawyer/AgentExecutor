@@ -1,0 +1,4 @@
+"""Given a lib2to3 node, return its string representation."""
+code = str(node)
+exit(code)
+

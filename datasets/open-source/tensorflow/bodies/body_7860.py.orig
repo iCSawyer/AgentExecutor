@@ -1,0 +1,12 @@
+with ops.device("/gpu:0"):
+    self.assertEqual(
+        device_util.resolve("/job:worker/task:1/cpu:0"),
+        "/job:worker/replica:0/task:1/device:CPU:0")
+    self.assertEqual(
+        device_util.resolve("/job:worker/task:1"),
+        "/job:worker/replica:0/task:1/device:GPU:0")
+with ops.device("/job:worker"):
+    self.assertEqual(
+        device_util.resolve("/cpu:0"),
+        "/job:worker/replica:0/task:0/device:CPU:0")
+

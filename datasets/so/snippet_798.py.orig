@@ -1,0 +1,2 @@
+passwordFile = open(r'''C:\Users\Bob\SecretPasswordFile.txt''')
+

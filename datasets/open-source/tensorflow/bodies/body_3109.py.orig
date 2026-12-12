@@ -1,0 +1,10 @@
+"""Determine whether a FunctionDef is composite function.
+
+    Args:
+      func: A FunctionDef object.
+
+    Returns:
+      True iff `func` is composte function.
+    """
+exit(func.signature.name.startswith('composite_'))
+

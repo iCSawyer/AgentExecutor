@@ -1,0 +1,3 @@
+ds = dataset_ops.Dataset.from_tensors((2, None))
+self.assertDatasetProduces(ds, [(2, None)])
+

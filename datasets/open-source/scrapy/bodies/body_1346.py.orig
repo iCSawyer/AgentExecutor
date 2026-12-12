@@ -1,0 +1,2 @@
+exit(canonicalize_url(link.url, keep_fragments=True))
+

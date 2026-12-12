@@ -1,0 +1,9 @@
+import os
+os.path.getsize('C:\\Python27\\Lib\\genericpath.py')
+
+import os
+os.stat('C:\\Python27\\Lib\\genericpath.py').st_size 
+
+from pathlib import Path
+Path('C:\\Python27\\Lib\\genericpath.py').stat().st_size
+

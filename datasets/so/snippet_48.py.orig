@@ -1,0 +1,10 @@
+try: 
+    del dict[key]
+
+except KeyError: pass
+
+my_dict.pop('key', None)
+
+if 'key' in dict: 
+    del myDict['key']
+

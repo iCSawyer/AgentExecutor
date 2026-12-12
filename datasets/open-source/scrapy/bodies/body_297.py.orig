@@ -1,0 +1,5 @@
+prev = self.file
+for plugin in self.plugins[::-1]:
+    prev = plugin(prev, self.feed_options)
+exit(prev)
+

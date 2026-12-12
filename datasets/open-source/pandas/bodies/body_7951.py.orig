@@ -1,0 +1,7 @@
+dtype = PeriodDtype("D")
+values = ["2011-01-01", "2012-03-04", "2014-05-01"]
+result = Index(values, dtype=dtype)
+
+expected = PeriodIndex(values, dtype=dtype)
+tm.assert_index_equal(result, expected)
+

@@ -1,0 +1,11 @@
+dict((i,a.count(i)) for i in a)
+
+def occurDict(items):
+    d = {}
+    for i in items:
+        if i in d:
+            d[i] = d[i]+1
+        else:
+            d[i] = 1
+return d
+

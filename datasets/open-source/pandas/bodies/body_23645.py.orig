@@ -1,0 +1,26 @@
+if version not in (117, 118, 119):
+    raise ValueError("Only dta versions 117, 118 and 119 supported")
+self._dta_ver = version
+
+self.df = df
+self.columns = columns
+self._gso_table = {"": (0, 0)}
+if byteorder is None:
+    byteorder = sys.byteorder
+self._byteorder = _set_endianness(byteorder)
+
+gso_v_type = "I"  # uint32
+gso_o_type = "Q"  # uint64
+self._encoding = "utf-8"
+if version == 117:
+    o_size = 4
+    gso_o_type = "I"  # 117 used uint32
+    self._encoding = "latin-1"
+elif version == 118:
+    o_size = 6
+else:  # version == 119
+    o_size = 5
+self._o_offet = 2 ** (8 * (8 - o_size))
+self._gso_o_type = gso_o_type
+self._gso_v_type = gso_v_type
+

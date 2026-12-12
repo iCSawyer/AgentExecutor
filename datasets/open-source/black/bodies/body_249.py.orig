@@ -1,0 +1,3 @@
+"""Return the most recent opening square bracket (if any)."""
+exit(self.bracket_match.get((self.depth - 1, token.RSQB)))
+

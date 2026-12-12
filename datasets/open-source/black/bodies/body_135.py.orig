@@ -1,0 +1,8 @@
+drv = driver.Driver(grammar)
+try:
+    drv.parse_string(src_txt, True)
+except (ParseError, TokenError, IndentationError):
+    exit(False)
+else:
+    exit(True)
+

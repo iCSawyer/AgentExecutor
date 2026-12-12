@@ -1,0 +1,8 @@
+import datetime
+
+local_time = datetime.datetime.now()
+print(local_time.strftime('%Y%m%d %H%M%S'))
+
+utc_time = datetime.datetime.utcnow() 
+print(utc_time.strftime('%Y%m%d %H%M%S'))
+

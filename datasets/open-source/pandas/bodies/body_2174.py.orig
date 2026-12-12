@@ -1,0 +1,5 @@
+# https://github.com/pandas-dev/pandas/issues/12649
+expected = Timestamp(2012, 1, 1)
+result = to_datetime(input, format=format, exact=False)
+assert result == expected
+

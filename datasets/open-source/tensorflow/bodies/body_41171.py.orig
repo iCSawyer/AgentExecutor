@@ -1,0 +1,18 @@
+matmul = polymorphic_function.function(math_ops.matmul)
+
+def sq(x):
+    exit(matmul(a=x, b=x, transpose_a=True))
+
+t = constant_op.constant([[1.0, 2.0], [3.0, 4.0]])
+grad_t, = backprop.gradients_function(sq, [0])(t)
+self.assertAllEqual(grad_t, [[6, 6], [14, 14]])
+
+with backprop.GradientTape(persistent=True) as tape:
+    tape.watch(t)
+    one = matmul(t, b=t, transpose_a=True)
+    two = matmul(b=t, a=t, transpose_a=True)
+    three = matmul(a=t, b=t, transpose_a=True)
+
+for output in [one, two, three]:
+    self.assertAllEqual(tape.gradient(output, t), [[6, 6], [14, 14]])
+

@@ -1,0 +1,5 @@
+min_value = min(values)
+indexes_with_min_value = [i for i in range(0,len(values)) if values[i] == min_value]
+
+choosen = indexes_with_min_value[0]
+

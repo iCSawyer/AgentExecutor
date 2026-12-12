@@ -1,0 +1,2 @@
+self._testBCastByFunc(np.less_equal, math_ops.less_equal)
+

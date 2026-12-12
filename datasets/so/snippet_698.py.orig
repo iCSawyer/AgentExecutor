@@ -1,0 +1,4 @@
+Reserved.objects.all().filter(client=client_id).order_by('check_in')
+
+Reserved.objects.all().filter(client=client_id).order_by('-check_in')
+

@@ -1,0 +1,6 @@
+kw = {}
+exec( "ret = 4" ) in kw
+kw['ret']
+
+4
+

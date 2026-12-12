@@ -1,0 +1,70 @@
+intname = np.dtype(np.int_).name
+floatname = np.dtype(np.float_).name
+datetime64name = np.dtype("M8[ns]").name
+objectname = np.dtype(np.object_).name
+
+# single item
+df = DataFrame(
+    {
+        "A": 1,
+        "B": "foo",
+        "C": "bar",
+        "D": Timestamp("20010101"),
+        "E": datetime(2001, 1, 2, 0, 0),
+    },
+    index=np.arange(10),
+)
+result = df.dtypes
+expected = Series(
+    [np.dtype("int64")]
+    + [np.dtype(objectname)] * 2
+    + [np.dtype(datetime64name)] * 2,
+    index=list("ABCDE"),
+)
+tm.assert_series_equal(result, expected)
+
+# check with ndarray construction ndim==0 (e.g. we are passing a ndim 0
+# ndarray with a dtype specified)
+df = DataFrame(
+    {
+        "a": 1.0,
+        "b": 2,
+        "c": "foo",
+        floatname: np.array(1.0, dtype=floatname),
+        intname: np.array(1, dtype=intname),
+    },
+    index=np.arange(10),
+)
+result = df.dtypes
+expected = Series(
+    [np.dtype("float64")]
+    + [np.dtype("int64")]
+    + [np.dtype("object")]
+    + [np.dtype("float64")]
+    + [np.dtype(intname)],
+    index=["a", "b", "c", floatname, intname],
+)
+tm.assert_series_equal(result, expected)
+
+# check with ndarray construction ndim>0
+df = DataFrame(
+    {
+        "a": 1.0,
+        "b": 2,
+        "c": "foo",
+        floatname: np.array([1.0] * 10, dtype=floatname),
+        intname: np.array([1] * 10, dtype=intname),
+    },
+    index=np.arange(10),
+)
+result = df.dtypes
+expected = Series(
+    [np.dtype("float64")]
+    + [np.dtype("int64")]
+    + [np.dtype("object")]
+    + [np.dtype("float64")]
+    + [np.dtype(intname)],
+    index=["a", "b", "c", floatname, intname],
+)
+tm.assert_series_equal(result, expected)
+

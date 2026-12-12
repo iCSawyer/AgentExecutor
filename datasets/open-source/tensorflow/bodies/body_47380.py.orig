@@ -1,0 +1,44 @@
+if isinstance(cell, (list, tuple)):
+    cell = StackedRNNCells(cell)
+if not 'call' in dir(cell):
+    raise ValueError('`cell` should have a `call` method. '
+                     'The RNN was passed:', cell)
+if not 'state_size' in dir(cell):
+    raise ValueError('The RNN cell should have '
+                     'an attribute `state_size` '
+                     '(tuple of integers, '
+                     'one integer per RNN state).')
+# If True, the output for masked timestep will be zeros, whereas in the
+# False case, output from previous timestep is returned for masked timestep.
+self.zero_output_for_mask = kwargs.pop('zero_output_for_mask', False)
+
+if 'input_shape' not in kwargs and (
+    'input_dim' in kwargs or 'input_length' in kwargs):
+    input_shape = (kwargs.pop('input_length', None),
+                   kwargs.pop('input_dim', None))
+    kwargs['input_shape'] = input_shape
+
+super(RNN, self).__init__(**kwargs)
+self.cell = cell
+self.return_sequences = return_sequences
+self.return_state = return_state
+self.go_backwards = go_backwards
+self.stateful = stateful
+self.unroll = unroll
+self.time_major = time_major
+
+self.supports_masking = True
+# The input shape is unknown yet, it could have nested tensor inputs, and
+# the input spec will be the list of specs for nested inputs, the structure
+# of the input_spec will be the same as the input.
+self.input_spec = None
+self.state_spec = None
+self._states = None
+self.constants_spec = None
+self._num_constants = 0
+
+if stateful:
+    if ds_context.has_strategy():
+        raise ValueError('RNNs with stateful=True not yet supported with '
+                         'tf.distribute.Strategy.')
+

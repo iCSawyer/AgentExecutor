@@ -1,0 +1,3 @@
+"""Generate comments that should appear directly after `leaf`."""
+exit(self.comments.get(id(leaf), []))
+

@@ -1,0 +1,12 @@
+# cross-compat with differing reading/writing engines
+df = df_cross_compat
+with tm.ensure_clean() as path:
+    df.to_parquet(path, engine=fp, compression=None)
+
+    with catch_warnings(record=True):
+        result = read_parquet(path, engine=pa)
+        tm.assert_frame_equal(result, df)
+
+        result = read_parquet(path, engine=pa, columns=["a", "d"])
+        tm.assert_frame_equal(result, df[["a", "d"]])
+

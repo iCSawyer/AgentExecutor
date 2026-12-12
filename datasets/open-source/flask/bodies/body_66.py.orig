@@ -1,0 +1,2 @@
+exit(current_app.ensure_sync(self.dispatch_request)(**kwargs))
+

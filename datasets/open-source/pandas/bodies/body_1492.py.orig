@@ -1,0 +1,48 @@
+# .loc[:,column] setting with slice == len of the column
+# GH10408
+levels = [
+    ["Region_1"] * 4,
+    ["Site_1", "Site_1", "Site_2", "Site_2"],
+    [3987227376, 3980680971, 3977723249, 3977723089],
+]
+mi = MultiIndex.from_arrays(levels, names=["Region", "Site", "RespondentID"])
+
+clevels = [
+    ["Respondent", "Respondent", "Respondent", "OtherCat", "OtherCat"],
+    ["Something", "StartDate", "EndDate", "Yes/No", "SomethingElse"],
+]
+cols = MultiIndex.from_arrays(clevels, names=["Level_0", "Level_1"])
+
+values = [
+    ["A", "5/25/2015 10:59", "5/25/2015 11:22", "Yes", np.nan],
+    ["A", "5/21/2015 9:40", "5/21/2015 9:52", "Yes", "Yes"],
+    ["A", "5/20/2015 8:27", "5/20/2015 8:41", "Yes", np.nan],
+    ["A", "5/20/2015 8:33", "5/20/2015 9:09", "Yes", "No"],
+]
+df = DataFrame(values, index=mi, columns=cols)
+
+df.loc[:, ("Respondent", "StartDate")] = to_datetime(
+    df.loc[:, ("Respondent", "StartDate")]
+)
+df.loc[:, ("Respondent", "EndDate")] = to_datetime(
+    df.loc[:, ("Respondent", "EndDate")]
+)
+df = df.infer_objects(copy=False)
+
+# Adding a new key
+df.loc[:, ("Respondent", "Duration")] = (
+    df.loc[:, ("Respondent", "EndDate")]
+    - df.loc[:, ("Respondent", "StartDate")]
+)
+
+# timedelta64[m] -> float, so this cannot be done inplace, so
+#  no warning
+df.loc[:, ("Respondent", "Duration")] = df.loc[
+    :, ("Respondent", "Duration")
+] / Timedelta(60_000_000_000)
+
+expected = Series(
+    [23.0, 12.0, 14.0, 36.0], index=df.index, name=("Respondent", "Duration")
+)
+tm.assert_series_equal(df[("Respondent", "Duration")], expected)
+

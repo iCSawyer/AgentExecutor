@@ -1,0 +1,16 @@
+with self.cached_session():
+    # Build a small testing graph.
+    input_string = array_ops.placeholder(dtypes.string)
+    output = parsing_ops.string_to_number(
+        input_string, out_type=tf_type)
+
+    # Check all the good input/output pairs.
+    for instr, outnum in good_pairs:
+        result, = output.eval(feed_dict={input_string: [instr]})
+        self.assertAllClose([outnum], [result])
+
+    # Check that the bad inputs produce the right errors.
+    for instr, outstr in bad_pairs:
+        with self.assertRaisesOpError(outstr):
+            output.eval(feed_dict={input_string: [instr]})
+

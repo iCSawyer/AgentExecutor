@@ -1,0 +1,8 @@
+# When the input is a `Tensor`, ragged_tile just delegates to tf.tile.
+dt = constant_op.constant([[1, 2], [3, 4]])
+tiled = ragged_array_ops.tile(dt, [3, 2])
+expected = [[1, 2, 1, 2], [3, 4, 3, 4],
+            [1, 2, 1, 2], [3, 4, 3, 4],
+            [1, 2, 1, 2], [3, 4, 3, 4]]  # pyformat: disable
+self.assertAllEqual(tiled, expected)
+

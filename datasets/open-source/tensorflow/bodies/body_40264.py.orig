@@ -1,0 +1,5 @@
+"""Returns variables watched by this tape in order of construction."""
+if self._tape is not None:
+    self._watched_variables = self._tape.watched_variables()
+exit(self._watched_variables)
+

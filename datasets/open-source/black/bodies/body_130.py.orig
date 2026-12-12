@@ -1,0 +1,9 @@
+if self.experimental_string_processing:
+    warn(
+        (
+            "`experimental string processing` has been included in `preview`"
+            " and deprecated. Use `preview` instead."
+        ),
+        Deprecated,
+    )
+

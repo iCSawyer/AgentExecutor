@@ -1,0 +1,33 @@
+class Apple:
+
+    _counter = 0
+
+    @staticmethod
+    def about_apple():
+        print('Apple is good for you.')
+
+        # note you can still access other member of the class
+        # but you have to use the class instance 
+        # which is not very nice, because you have repeat yourself
+        # 
+        # For example:
+        # @staticmethod
+        #    print('Number of apples have been juiced: %s' % Apple._counter)
+        #
+        # @classmethod
+        #    print('Number of apples have been juiced: %s' % cls._counter)
+        #
+        #    @classmethod is especially useful when you move your function to another class,
+        #       you don't have to rename the referenced class 
+
+    @classmethod
+    def make_apple_juice(cls, number_of_apples):
+        print('Making juice:')
+        for i in range(number_of_apples):
+            cls._juice_this(i)
+
+    @classmethod
+    def _juice_this(cls, apple):
+        print('Juicing apple %d...' % apple)
+        cls._counter += 1
+

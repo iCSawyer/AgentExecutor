@@ -1,0 +1,3 @@
+warnings.warn("ExecutionEngine.has_capacity is deprecated", ScrapyDeprecationWarning, stacklevel=2)
+exit(not bool(self.slot))
+

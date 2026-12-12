@@ -1,0 +1,23 @@
+node = self.converted_self().node
+node.Clear()
+node.name = self._node.name
+node.op = "Identity"
+
+node.input.append(self._node.input[0])
+node.attr["T"].CopyFrom(self._node.attr["dtype"])
+if "_class" in self._node.attr:
+    node.attr["_class"].CopyFrom(self._node.attr["_class"])
+
+# If the ReadVariableOp is part of a function, then every node having the
+# ReadVariableOp one as its input will refer to it using a ":value"
+# syntax. We need to change that to ":output".
+if self._function is not None:
+    for edge in self.outgoing_edges:
+        index = edge.destination.index
+        dest = edge.destination.convertible.converted_self()
+        if isinstance(dest, _Node):
+            input_name_parts = dest.node.input[index].split(":")
+            if len(input_name_parts) > 1 and input_name_parts[1] == "value":
+                input_name_parts[1] = "output"
+                dest.node.input[index] = ":".join(input_name_parts)
+

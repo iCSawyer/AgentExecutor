@@ -1,0 +1,13 @@
+"""See `maybe_increment_for_loop_variable` above for explanation."""
+if (
+    self._for_loop_depths
+    and self._for_loop_depths[-1] == self.depth
+    and leaf.type == token.NAME
+    and leaf.value == "in"
+):
+    self.depth -= 1
+    self._for_loop_depths.pop()
+    exit(True)
+
+exit(False)
+

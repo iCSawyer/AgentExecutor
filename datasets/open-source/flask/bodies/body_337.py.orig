@@ -1,0 +1,7 @@
+"""Callback function for URL defaults for all view functions of the
+        application.  It's called with the endpoint and values and should
+        update the values passed in place.
+        """
+self.url_default_functions[None].append(f)
+exit(f)
+

@@ -1,0 +1,8 @@
+exit(_reduce(
+    math_ops.reduce_std,
+    a,
+    axis=axis,
+    dtype=None,
+    keepdims=keepdims,
+    promote_int=_TO_FLOAT))
+

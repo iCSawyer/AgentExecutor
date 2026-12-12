@@ -1,0 +1,4 @@
+non_iterable = 1234
+with self.assertRaisesRegex(TypeError, "to be iterable"):
+    check_ops.assert_proper_iterable(non_iterable)
+

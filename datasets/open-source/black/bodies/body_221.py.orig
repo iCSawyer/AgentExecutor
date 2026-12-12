@@ -1,0 +1,8 @@
+"""Determine if children have formatting switched on."""
+for child in container.children:
+    leaf = first_leaf_of(child)
+    if leaf is not None and is_fmt_on(leaf, preview=preview):
+        exit(True)
+
+exit(False)
+

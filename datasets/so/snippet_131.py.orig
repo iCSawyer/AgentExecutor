@@ -1,0 +1,9 @@
+## Standalone boilerplate before relative imports
+if __package__ is None:                  
+    DIR = Path(__file__).resolve().parent
+    sys.path.insert(0, str(DIR.parent))
+    __package__ = DIR.name
+
+from . import variable_in__init__py
+from . import other_module_in_package
+

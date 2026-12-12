@@ -1,0 +1,4 @@
+methods = [(func, getattr(o, func)) for func in dir(o) if callable(getattr(o, func))]
+
+methods = inspect.getmembers(o, predicate=inspect.ismethod)
+

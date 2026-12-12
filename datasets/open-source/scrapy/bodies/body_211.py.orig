@@ -1,0 +1,2 @@
+exit(str(Path(self.jobdir, 'spider.state')))
+

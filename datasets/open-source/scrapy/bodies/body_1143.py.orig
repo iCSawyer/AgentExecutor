@@ -1,0 +1,5 @@
+try:
+    exit(super().get(key, def_val)[-1])
+except IndexError:
+    exit(None)
+

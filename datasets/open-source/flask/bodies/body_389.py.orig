@@ -1,0 +1,3 @@
+self._warn()
+exit(self.cv.get(None))
+

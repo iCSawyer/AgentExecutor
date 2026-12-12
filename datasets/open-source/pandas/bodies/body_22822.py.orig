@@ -1,0 +1,2 @@
+exit(_minmax(np.min, values=values, mask=mask, skipna=skipna, axis=axis))
+

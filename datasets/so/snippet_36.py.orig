@@ -1,0 +1,8 @@
+Base = ChildB
+
+Base()
+
+Base = ChildA
+
+Base()
+

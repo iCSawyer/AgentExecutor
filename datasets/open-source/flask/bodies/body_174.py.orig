@@ -1,0 +1,23 @@
+attempts = []
+rv: t.Optional[t.Tuple[str, t.Optional[str], t.Optional[t.Callable[[], bool]]]]
+trv: t.Optional[
+    t.Tuple[str, t.Optional[str], t.Optional[t.Callable[[], bool]]]
+] = None
+
+for srcobj, loader in self._iter_loaders(template):
+    try:
+        rv = loader.get_source(environment, template)
+        if trv is None:
+            trv = rv
+    except TemplateNotFound:
+        rv = None
+    attempts.append((loader, srcobj, rv))
+
+from .debughelpers import explain_template_loading_attempts
+
+explain_template_loading_attempts(self.app, template, attempts)
+
+if trv is not None:
+    exit(trv)
+raise TemplateNotFound(template)
+

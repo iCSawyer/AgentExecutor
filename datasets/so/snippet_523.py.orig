@@ -1,0 +1,6 @@
+try:
+    assert False
+    raise Exception('Python assertions are not working. This tool relies on Python assertions to do its job. Possible causes are running with the "-O" flag or running a precompiled (".pyo" or ".pyc") module.')
+except AssertionError:
+    pass
+

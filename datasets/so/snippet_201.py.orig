@@ -1,0 +1,7 @@
+import json
+h = '{"foo":"bar", "foo2":"bar2"}'
+d = json.loads(h)
+d
+{u'foo': u'bar', u'foo2': u'bar2'}
+type(d)
+

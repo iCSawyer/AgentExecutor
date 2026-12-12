@@ -1,0 +1,5 @@
+import re
+s = "Example String"
+replaced = re.sub('[ES]', 'a', s)
+print(replaced)
+

@@ -1,0 +1,5 @@
+class A:
+    instance = None
+    # Methods and variables of the class/object A follow
+A.instance = A()
+

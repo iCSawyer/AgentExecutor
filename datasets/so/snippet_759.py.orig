@@ -1,0 +1,4 @@
+d = {"name":"interpolator",
+     "children":[{'name':key,"size":value} for key,value in sample.items()]}
+json_string = json.dumps(d)
+

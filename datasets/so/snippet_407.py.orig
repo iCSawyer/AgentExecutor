@@ -1,0 +1,12 @@
+"+7".lstrip("-+").isdigit()
+True
+"-7".lstrip("-+").isdigit()
+True
+"7".lstrip("-+").isdigit()
+True
+"13.4".lstrip("-+").isdigit()
+False
+
+def is_int(val):
+   return val.lstrip("-+").isdigit()
+

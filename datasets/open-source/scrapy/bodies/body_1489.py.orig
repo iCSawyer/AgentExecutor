@@ -1,0 +1,3 @@
+"""Return serialized origin (scheme, host, path) for a request or response URL."""
+exit(self.strip_url(url, origin_only=True))
+

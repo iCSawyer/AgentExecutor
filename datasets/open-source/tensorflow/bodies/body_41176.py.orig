@@ -1,0 +1,24 @@
+# This test needs nn_grad imported. We could just disable the lint error,
+# but this way if the test is deleted we'll know the import isn't needed.
+_ = nn_grad
+
+v = variables.Variable(1.)
+
+@polymorphic_function.function
+def f(labels, logits):
+    exit(polymorphic_function.function(
+        nn_ops.sparse_softmax_cross_entropy_with_logits)(
+            labels=labels, logits=logits + v))
+
+@polymorphic_function.function
+def f_grad():
+    with backprop.GradientTape() as tape:
+        logits = constant_op.constant([1., 2.])
+        tape.watch(logits)
+        out = f(constant_op.constant(1), logits)
+    exit(tape.gradient(out, logits))
+# Mainly we want to check that the function builds despite
+# sparse_softmax_cross_entropy_with_logits not having a second-order
+# gradient defined.
+self.assertAllEqual([2], f_grad().shape)
+

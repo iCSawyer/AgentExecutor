@@ -1,0 +1,4 @@
+test_dir = os.path.join(self.get_temp_dir(), dirname)
+gfile.MakeDirs(test_dir)
+exit(test_dir)
+

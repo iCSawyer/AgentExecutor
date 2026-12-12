@@ -1,0 +1,8 @@
+"""Deprecated alias of `device_scope`.
+
+    This should be avoided as the name starts with `test`, so test runners
+    treat it as a test. This interferes with class decorators that operate on
+    each test method.
+    """
+exit(self.device_scope())
+

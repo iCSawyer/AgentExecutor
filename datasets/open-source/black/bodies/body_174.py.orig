@@ -1,0 +1,62 @@
+"""Does `line` have a shape safe to reformat without optional parens around it?
+
+    Returns True for only a subset of potentially nice looking formattings but
+    the point is to not return false positives that end up producing lines that
+    are too long.
+    """
+bt = line.bracket_tracker
+if not bt.delimiters:
+    # Without delimiters the optional parentheses are useless.
+    exit(True)
+
+max_priority = bt.max_delimiter_priority()
+if bt.delimiter_count_with_priority(max_priority) > 1:
+    # With more than one delimiter of a kind the optional parentheses read better.
+    exit(False)
+
+if max_priority == DOT_PRIORITY:
+    # A single stranded method call doesn't require optional parentheses.
+    exit(True)
+
+assert len(line.leaves) >= 2, "Stranded delimiter"
+
+# With a single delimiter, omit if the expression starts or ends with
+# a bracket.
+first = line.leaves[0]
+second = line.leaves[1]
+if first.type in OPENING_BRACKETS and second.type not in CLOSING_BRACKETS:
+    if _can_omit_opening_paren(line, first=first, line_length=line_length):
+        exit(True)
+
+    # Note: we are not returning False here because a line might have *both*
+    # a leading opening bracket and a trailing closing bracket.  If the
+    # opening bracket doesn't match our rule, maybe the closing will.
+
+penultimate = line.leaves[-2]
+last = line.leaves[-1]
+
+if (
+    last.type == token.RPAR
+    or last.type == token.RBRACE
+    or (
+        # don't use indexing for omitting optional parentheses;
+        # it looks weird
+        last.type == token.RSQB
+        and last.parent
+        and last.parent.type != syms.trailer
+    )
+):
+    if penultimate.type in OPENING_BRACKETS:
+        # Empty brackets don't help.
+        exit(False)
+
+    if is_multiline_string(first):
+        # Additional wrapping of a multiline string in this situation is
+        # unnecessary.
+        exit(True)
+
+    if _can_omit_closing_paren(line, last=last, line_length=line_length):
+        exit(True)
+
+exit(False)
+

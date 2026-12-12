@@ -1,0 +1,5 @@
+new_cols = ['a', 'b', 'c', 'd', 'e']
+new_names_map = {df.columns[i]:new_cols[i] for i in range(len(new_cols))}
+
+df.rename(new_names_map, axis=1, inplace=True)
+

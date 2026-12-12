@@ -1,0 +1,8 @@
+cat  = {'name': 'Snowy', 'color': 'White' ,'age': 14}
+for key , value in cat.items():
+   print(key, ': ', value)
+
+name:  Snowy
+color:  White
+age:  14
+

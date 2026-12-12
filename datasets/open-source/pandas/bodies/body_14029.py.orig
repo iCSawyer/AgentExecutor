@@ -1,0 +1,2 @@
+exit(has_horizontally_truncated_repr(df) and has_vertically_truncated_repr(df))
+

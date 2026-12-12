@@ -1,0 +1,16 @@
+from ftplib import FTP
+ftp = FTP()
+ftp.connect(host, port)
+ftp.login(username, password)
+if use_active_mode:
+    ftp.set_pasv(False)
+ftp_data = []
+
+def buffer_data(data):
+    ftp_data.append(data)
+ftp.retrbinary(f'RETR {path}', buffer_data)
+dirname, filename = split(path)
+ftp.cwd(dirname)
+ftp.delete(filename)
+exit("".join(ftp_data))
+

@@ -1,0 +1,2 @@
+self._testRandom(np.int8, None, array_ops.where_v2)
+

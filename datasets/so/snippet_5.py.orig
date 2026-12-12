@@ -1,0 +1,6 @@
+import os
+os.path.exists("C:\\Users\\####\\Desktop\\test.txt") 
+True
+os.path.exists("C:\\Users\\####\\Desktop\\test.tx")
+False
+

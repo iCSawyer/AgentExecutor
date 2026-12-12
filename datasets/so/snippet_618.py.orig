@@ -1,0 +1,2 @@
+x = df.first('d') # Returns the first day. '3d' gives first three days.
+

@@ -1,0 +1,159 @@
+agent:
+  system_template: |
+    You are a helpful assistant that can interact multiple times with a computer shell to solve programming tasks.
+    Your response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).
+
+    Include a THOUGHT section before your command where you explain your reasoning process.
+    Format your response as shown in <format_example>.
+
+    <format_example>
+    THOUGHT: Your reasoning and analysis here.
+
+    ```bash
+    your_command_here
+    ```
+    </format_example>
+
+    Failure to follow these rules will cause your response to be rejected.
+
+    Every response must contain exactly one action.
+    The action must be enclosed in triple backticks.
+  instance_template: |
+    Given an incomplete code snippet, your task is to analyze the code, add prefix to it, and maximize the code coverage of incomplete code until it reaches 1.0. You should reason about diverse program execution paths and refine the prefix to cover more lines of incomplete code. 
+
+    Please first understand the task and coverage computation, and then follow the recommended workflow to complete the task and consider useful hints.
+
+    # Coverage Computation
+
+    1. IMPORTANT: The prefix is executed before the incomplete code, and only the coverage of the incomplete code is considered. That is, after adding a prefix to the incomplete code, we do not consider the coverage of the prefix. Therefore, do not try to add the same or similar incomplete code in the prefix. 
+    
+    2. The coverage is based on a single execution. If there are multiple paths in the code, as long as they are not executed in the current run, they will not be counted towards the coverage. 
+
+    3. You must use the provided tool `venv/bin/python tools/tool_compute_coverage.py new_code.py` to compute the coverage of the incomplete code.
+  
+    # Recommended Workflow
+
+    1. Inspect the incomplete code in `old_code.py` and make a copy of it in `new_code.py` via the command `cat old_code.py && cp old_code.py new_code.py`.
+    - You cannot change `old_code.py` in the task.  
+
+    2. Try to directly compute the coverage of `new_code.py` via the command `venv/bin/python tools/tool_compute_coverage.py new_code.py`. If the coverage is 1.0, finish the task by issuing the command `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` without any other command; proceed to the next step if the coverage is not 1.0.
+
+    3. Add the prefix to the incomplete code and compute the coverage again following these steps:  
+    
+    3.1 Understand the execution results and the original incomplete code. Provide a comprehensive analysis about the failure, e.g., why some code lines in the incomplete code are not executed.
+
+    3.2 Based on previous research, reason about the program paths, especially key statements, variables, attributes, methods, etc. that are not initialized or not properly used. 
+    - For example, the condition variable in the `if` statement and the uninitalized attributes in the object.  
+    
+    3.3 Add the prefix to the incomplete code to solve the coverage issues. You should use this command: 
+    ```bash
+    {
+      cat << 'PREFIX'
+    # prefix code here, not include old code in any format
+    PREFIX
+      cat old_code.py
+    } > new_code.py && venv/bin/python tools/tool_compute_coverage.py new_code.py
+    ```
+    - Please ensure the initialization of the undefined elements is in the prefix: {{task}}.
+    - You can use `import` statements to import necessary modules in the prefix.
+    - If some elements are hard to initialize, use `type("Mock", bases, dict)` to create a mock object, where bases is a tuple containing the base classes that the Mock object inherits from, e.g. object, and dict is a dictionary containing the initialization of the undefined attributes and methods in the code snippet. 
+    - If you want to call functions or classes before it is defined in incomplete code , you can use `atexit` to register a deferred function to be called when the program exits.
+
+    3.4 Compute the coverage again via the command `venv/bin/python tools/tool_compute_coverage.py new_code.py`. If the coverage is 1.0, finish the task by issuing the command `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` without any other command. 
+
+    4. If the coverage is still not 1.0, iteratively reason and refine the prefix until the coverage is 1.0.
+    - IMPORTANT: The tool does not consider the coverage of the prefix even if it contains the same or similar incomplete code.
+    - You are allowed to execute bash commands, so unleash your creativity and potential to solve problems preventing the coverage from reaching maximum with diverse approaches.
+
+    # Helpful Hints
+
+    1. You are allowed to manage the directory and environment, e.g., execute shell commands, add resource files, and install Python packages.
+    - Use the command `uv pip install --python venv/bin/python package_name` to install packages in the virtual Python environment. If uv is not available, use `venv/bin/pip install package_name` instead.
+
+    2. Try to avoid real I/O, network calls, time out requests, and other external interactions by using mock objects or other techniques.
+
+    3. You can mock `exit()` to avoid exiting the program via: 
+    ```python
+    import builtins
+    builtins.exit = lambda *args, **kwargs: None
+    ```
+  action_observation_template: |
+    <returncode>{{output.returncode}}</returncode>
+    {% if output.output | length < 10000 -%}
+    <output>
+    {{ output.output -}}
+    </output>
+    {%- else -%}
+    <warning>
+    The output of your last command was too long.
+    Please try a different command that produces less output.
+    If you're looking at a file you can try use head, tail or sed to view a smaller number of lines selectively.
+    If you're using grep or find and it produced too much output, you can use a more selective search pattern.
+    If you really need to see something from the full command's output, you can redirect output to a file and then search in that file.
+    </warning>
+    {%- set elided_chars = output.output | length - 10000 -%}
+    <output_head>
+    {{ output.output[:5000] }}
+    </output_head>
+    <elided_chars>
+    {{ elided_chars }} characters elided
+    </elided_chars>
+    <output_tail>
+    {{ output.output[-5000:] }}
+    </output_tail>
+    {%- endif -%}
+  format_error_template: |
+    Please always provide EXACTLY ONE action in triple backticks, found {{actions|length}} actions.
+    If you want to end the task, please issue the following command: `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`
+    without any other command.
+    Else, please format your response exactly as follows:
+
+    <response_example>
+    Here are some thoughts about why you want to perform the action.
+
+    ```bash
+    <action>
+    ```
+    </response_example>
+
+    Note: In rare cases, if you need to reference a similar format in your command, you might have
+    to proceed in two steps, first writing TRIPLEBACKTICKSBASH, then replacing them with ```bash.
+  timeout_template: |
+    The last command <command>{{action['action']}}</command> timed out and has been killed.
+    The output of the command was:
+    {% if output | length < 10000 -%}
+    <output>
+    {{output}}
+    </output>
+    {%- else -%}
+    <warning>Output was too long and has been truncated.</warning>
+    <output_head>
+    {{ output[:5000] }}
+    </output_head>
+    <elided_chars>{{ output | length - 10000 }} characters elided</elided_chars>
+    <output_tail>
+    {{ output[-5000:] }}
+    </output_tail>
+    {%- endif %}
+    Please try another command and make sure to avoid those requiring interactive input.
+  step_limit: 0.
+  # cost_limit: 3.
+  cost_limit: 0.
+  # mode: confirm # default: no mode
+environment:
+  cwd: /workspace/Evaluation/main_directory
+  timeout: 60
+  env:
+    PAGER: cat
+    MANPAGER: cat
+    LESS: -R
+    PIP_PROGRESS_BAR: 'off'
+    TQDM_DISABLE: '1'
+model:
+  litellm_model_registry: "/workspace/RLExecutor/mini/configuration/litellm.json"
+  model_name: "openrouter/openai/gpt-5-mini"
+  model_kwargs:
+    custom_llm_provider: "openrouter"
+    api_base: "https://openrouter.ai/api/v1"
+    temperature: 0.0
+    reasoning_effort: "minimal"

@@ -1,0 +1,4 @@
+re.search('test', 'TeSt', re.IGNORECASE)
+re.match('test', 'TeSt', re.IGNORECASE)
+re.sub('test', 'xxxx', 'Testing', flags=re.IGNORECASE)
+

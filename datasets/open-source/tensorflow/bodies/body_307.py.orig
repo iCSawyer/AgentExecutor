@@ -1,0 +1,6 @@
+text = "tf.substr(input, pos, len, name, unit)\n"
+_, unused_report, errors, new_text = self._upgrade(text)
+self.assertEqual("tf.strings.substr(input=input, pos=pos, len=len, "
+                 "name=name, unit=unit)\n", new_text)
+self.assertEqual(errors, [])
+

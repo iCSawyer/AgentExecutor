@@ -1,0 +1,2 @@
+exit(Series([x["value"].sum()], ("sum",)))
+

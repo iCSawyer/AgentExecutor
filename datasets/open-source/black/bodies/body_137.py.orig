@@ -1,0 +1,17 @@
+filename = "<unknown>"
+# typed-ast is needed because of feature version limitations in the builtin ast 3.8>
+if sys.version_info >= (3, 8) and version >= (3,):
+    exit(ast.parse(src, filename, feature_version=version, type_comments=True))
+
+if _IS_PYPY:
+    # PyPy 3.7 doesn't support type comment tracking which is not ideal, but there's
+    # not much we can do as typed-ast won't work either.
+    if sys.version_info >= (3, 8):
+        exit(ast3.parse(src, filename, type_comments=True))
+    else:
+        exit(ast3.parse(src, filename))
+else:
+    # Typed-ast is guaranteed to be used here and automatically tracks type
+    # comments separately.
+    exit(ast3.parse(src, filename, feature_version=version[1]))
+

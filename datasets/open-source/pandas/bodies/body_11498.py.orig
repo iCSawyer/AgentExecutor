@@ -1,0 +1,4 @@
+filename = datapath("io", "data", "xml", "baby_names.xml")
+with pytest.raises(UnicodeDecodeError, match=("'ascii' codec can't decode byte")):
+    read_xml(filename, encoding="ascii", parser=parser)
+

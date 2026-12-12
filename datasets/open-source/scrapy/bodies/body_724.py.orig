@@ -1,0 +1,5 @@
+print("Available templates:")
+for file in sorted(Path(self.templates_dir).iterdir()):
+    if file.suffix == '.tmpl':
+        print(f"  {file.stem}")
+

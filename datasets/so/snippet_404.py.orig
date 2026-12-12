@@ -1,0 +1,180 @@
+# see the docs: if you set no timeout the call never times out! A tuple means "max 
+# connect time" and "max read time"
+DEFAULT_REQUESTS_TIMEOUT = (5, 15) # for example
+
+def log_exception(e, verb, url, kwargs):
+    # the reason for making this a separate function will become apparent
+    raw_tb = traceback.extract_stack()
+    if 'data' in kwargs and len(kwargs['data']) > 500: # anticipate giant data string
+        kwargs['data'] = f'{kwargs["data"][:500]}...'  
+    msg = f'BaseException raised: {e.__class__.__module__}.{e.__class__.__qualname__}: {e}\n' \
+        + f'verb {verb}, url {url}, kwargs {kwargs}\n\n' \
+        + 'Stack trace:\n' + ''.join(traceback.format_list(raw_tb[:-2]))
+    logger.error(msg) 
+
+def requests_call(verb, url, **kwargs):
+    response = None
+    exception = None
+    try:
+        if 'timeout' not in kwargs:
+            kwargs['timeout'] = DEFAULT_REQUESTS_TIMEOUT
+        response = requests.request(verb, url, **kwargs)
+    except BaseException as e:
+        log_exception(e, verb, url, kwargs)
+        exception = e
+    return (response, exception)
+
+search_response, exception = utilities.requests_call('get',
+    f'http://localhost:9200/my_index/_search?q={search_string}')
+
+if search_response == None:
+    # you might check here for (e.g.) a requests.Timeout, tailoring the message
+    # accordingly, as the kind of error anyone might be expected to understand
+    msg = f'No response searching on |{search_string}|. See log'
+    MainWindow.the().visual_log(msg, log_level=logging.ERROR)
+    return
+response_json = search_response.json()
+if search_response.status_code != 200: # NB 201 ("created") may be acceptable sometimes... 
+    msg = f'Bad response searching on |{search_string}|. See log'
+    MainWindow.the().visual_log(msg, log_level=logging.ERROR)
+    # usually response_json will give full details about the problem
+    log_msg = f'search on |{search_string}| bad response\n{json.dumps(response_json, indent=4)}'
+    logger.error(log_msg)
+    return
+
+# now examine the keys and values in response_json: these may of course 
+# indicate an error of some kind even though the response returned OK (status 200)... 
+
+def log_response_error(response_type, call_name, deliverable, verb, url, **kwargs):
+    # NB this function can also be used independently
+    if response_type == 'No': # exception was raised (and logged)
+        if isinstance(deliverable, requests.Timeout):
+            MainWindow.the().visual_log(f'Time out of {call_name} before response received!', logging.ERROR)
+            return    
+    else:
+        if isinstance(deliverable, BaseException):
+            # NB if response.json() raises an exception we end up here
+            log_exception(deliverable, verb, url, kwargs)
+        else:
+            # if we get here no exception has been raised, so no stack trace has yet been logged.  
+            # a response has been returned, but is either "Bad" or "Anomalous"
+            response_json = deliverable.json()
+
+            raw_tb = traceback.extract_stack()
+            if 'data' in kwargs and len(kwargs['data']) > 500: # anticipate giant data string
+                kwargs['data'] = f'{kwargs["data"][:500]}...'
+            added_message = ''     
+            if hasattr(deliverable, 'added_message'):
+                added_message = deliverable.added_message + '\n'
+                del deliverable.added_message
+            call_and_response_details = f'{response_type} response\n{added_message}' \
+                + f'verb {verb}, url {url}, kwargs {kwargs}\nresponse:\n{json.dumps(response_json, indent=4)}'
+            logger.error(f'{call_and_response_details}\nStack trace: {"".join(traceback.format_list(raw_tb[:-1]))}')
+    MainWindow.the().visual_log(f'{response_type} response {call_name}. See log.', logging.ERROR)
+    
+def check_keys(req_dict_structure, response_dict_structure, response):
+    # so this function is about checking the keys in the returned json object...
+    # NB both structures MUST be dicts
+    if not isinstance(req_dict_structure, dict):
+        response.added_message = f'req_dict_structure not dict: {type(req_dict_structure)}\n'
+        return False
+    if not isinstance(response_dict_structure, dict):
+        response.added_message = f'response_dict_structure not dict: {type(response_dict_structure)}\n'
+        return False
+    for dict_key in req_dict_structure.keys():
+        if dict_key not in response_dict_structure:
+            response.added_message = f'key |{dict_key}| missing\n'
+            return False
+        req_value = req_dict_structure[dict_key]
+        response_value = response_dict_structure[dict_key]
+        if isinstance(req_value, dict):
+            # if the response at this point is a list apply the req_value dict to each element:
+            # failure in just one such element leads to "Anomalous response"... 
+            if isinstance(response_value, list):
+                for resp_list_element in response_value:
+                    if not check_keys(req_value, resp_list_element, response):
+                        return False
+            elif not check_keys(req_value, response_value, response): # any other response value must be a dict (tested in next level of recursion)
+                return False
+        elif isinstance(req_value, list):
+            if not isinstance(response_value, list): # if the req_value is a list the reponse must be one
+                response.added_message = f'key |{dict_key}| not list: {type(response_value)}\n'
+                return False
+            # it is OK for the value to be a list, but these must be strings (keys) or dicts
+            for req_list_element, resp_list_element in zip(req_value, response_value):
+                if isinstance(req_list_element, dict):
+                    if not check_keys(req_list_element, resp_list_element, response):
+                        return False
+                if not isinstance(req_list_element, str):
+                    response.added_message = f'req_list_element not string: {type(req_list_element)}\n'
+                    return False
+                if req_list_element not in response_value:
+                    response.added_message = f'key |{req_list_element}| missing from response list\n'
+                    return False
+        # put None as a dummy value (otherwise something like {'my_key'} will be seen as a set, not a dict 
+        elif req_value != None: 
+            response.added_message = f'required value of key |{dict_key}| must be None (dummy), dict or list: {type(req_value)}\n'
+            return False
+    return True
+
+def process_json_requests_call(verb, url, **kwargs):
+    # "call_name" is a mandatory kwarg
+    if 'call_name' not in kwargs:
+        raise Exception('kwarg "call_name" not supplied!')
+    call_name = kwargs['call_name']
+    del kwargs['call_name']
+
+    required_keys = {}    
+    if 'required_keys' in kwargs:
+        required_keys = kwargs['required_keys']
+        del kwargs['required_keys']
+
+    acceptable_statuses = [200]
+    if 'acceptable_statuses' in kwargs:
+        acceptable_statuses = kwargs['acceptable_statuses']
+        del kwargs['acceptable_statuses']
+
+    exception_handler = log_response_error
+    if 'exception_handler' in kwargs:
+        exception_handler = kwargs['exception_handler']
+        del kwargs['exception_handler']
+        
+    response, exception = requests_call(verb, url, **kwargs)
+
+    if response == None:
+        exception_handler('No', call_name, exception, verb, url, **kwargs)
+        return (False, exception)
+    try:
+        response_json = response.json()
+    except BaseException as e:
+        logger.error(f'response.status_code {response.status_code} but calling json() raised exception')
+        # an exception raised at this point can't truthfully lead to a "No response" message... so say "bad"
+        exception_handler('Bad', call_name, e, verb, url, **kwargs)
+        return (False, response)
+        
+    status_ok = response.status_code in acceptable_statuses
+    if not status_ok:
+        response.added_message = f'status code was {response.status_code}'
+        log_response_error('Bad', call_name, response, verb, url, **kwargs)
+        return (False, response)
+    check_result = check_keys(required_keys, response_json, response)
+    if not check_result:
+        log_response_error('Anomalous', call_name, response, verb, url, **kwargs)
+    return (check_result, response)      
+
+success, deliverable = utilities.process_json_requests_call('get', 
+    f'{ES_URL}{INDEX_NAME}/_doc/1', 
+    call_name=f'checking index {INDEX_NAME}',
+    required_keys={'_source':{'status_text': None}})
+if not success: return False
+# here, we know the deliverable is a response, not an exception
+# we also don't need to check for the keys being present: 
+# the generic code has checked that all expected keys are present
+index_status = deliverable.json()['_source']['status_text']
+if index_status != 'successfully completed':
+    # ... i.e. an example of a 200 response, but an error nonetheless
+    msg = f'Error response: ES index {INDEX_NAME} does not seem to have been built OK: cannot search'
+    MainWindow.the().visual_log(msg)
+    logger.error(f'index |{INDEX_NAME}|: deliverable.json() {json.dumps(deliverable.json(), indent=4)}')
+    return False
+

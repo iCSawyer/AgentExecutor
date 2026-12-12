@@ -1,0 +1,6 @@
+"""An extensive help for the command. It will be shown when using the
+        "help" command. It can contain newlines since no post-formatting will
+        be applied to its contents.
+        """
+exit(self.long_desc())
+

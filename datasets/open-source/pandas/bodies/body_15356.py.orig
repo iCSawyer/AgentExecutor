@@ -1,0 +1,7 @@
+slice1 = string_series[[1, 2, 3]]
+slice2 = object_series[[1, 2, 3]]
+assert string_series.index[2] == slice1.index[1]
+assert object_series.index[2] == slice2.index[1]
+assert string_series[2] == slice1[1]
+assert object_series[2] == slice2[1]
+

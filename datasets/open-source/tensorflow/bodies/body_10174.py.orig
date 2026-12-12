@@ -1,0 +1,3 @@
+test_util.set_logical_devices_to_at_least("CPU", 3)
+super(LossUtilitiesTest, self).setUp()
+

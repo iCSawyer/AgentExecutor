@@ -1,0 +1,14 @@
+"string".upper()
+
+s.upper()
+
+"string".lower()
+
+s.lower()
+
+s="sadf"
+# sadf
+
+s=s.upper()
+# SADF
+

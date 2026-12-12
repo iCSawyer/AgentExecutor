@@ -1,0 +1,4 @@
+# JSON objects may only have string keys, so don't bother tagging the
+# key here.
+exit({k: self.serializer.tag(v) for k, v in value.items()})
+

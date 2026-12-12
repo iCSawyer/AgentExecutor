@@ -1,0 +1,12 @@
+# xref 8260
+# uniform returns a DatetimeIndex
+arr = [
+    Timestamp("2013-01-01 13:00:00-0800", tz="US/Pacific"),
+    Timestamp("2013-01-02 14:00:00-0800", tz="US/Pacific"),
+]
+result = to_datetime(arr, cache=cache)
+expected = DatetimeIndex(
+    ["2013-01-01 13:00:00", "2013-01-02 14:00:00"], tz="US/Pacific"
+)
+tm.assert_index_equal(result, expected)
+

@@ -1,0 +1,6 @@
+from pprint import pprint
+Dict={'B':1,'A':2,'C':3}
+pprint(Dict)
+
+{'A':2,'B':1,'C':3}
+

@@ -1,0 +1,7 @@
+# GH28501 Parse missing values using read_json with dtype=False
+# to NaN instead of None
+result = read_json("[null]", dtype=dtype)
+expected = DataFrame([np.nan])
+
+tm.assert_frame_equal(result, expected)
+

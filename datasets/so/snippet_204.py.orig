@@ -1,0 +1,9 @@
+from datetime import datetime
+unixtime = int('1284101485')
+
+# Print with local time
+print(datetime.fromtimestamp(unixtime).strftime('%Y-%m-%d %H:%M:%S'))
+
+# Print with UTC time
+print(datetime.utcfromtimestamp(unixtime).strftime('%Y-%m-%d %H:%M:%S'))
+

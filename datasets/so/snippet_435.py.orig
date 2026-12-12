@@ -1,0 +1,2 @@
+exec("import myapp.commands.%s" % command)
+

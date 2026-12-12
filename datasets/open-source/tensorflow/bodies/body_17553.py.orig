@@ -1,0 +1,15 @@
+if not isinstance(components, (list, tuple)):
+    raise TypeError(f"Components of a ResourceVariable must be a list or "
+                    f"tuple, got f{components} instead.")
+if len(components) != 1:
+    raise ValueError(f"Components of a ResourceVariable must only contain "
+                     f"its resource handle, got f{components} instead.")
+handle = components[0]
+if not isinstance(handle, ops.Tensor) or handle.dtype != dtypes.resource:
+    raise ValueError(f"The handle of a ResourceVariable must be a resource "
+                     f"tensor, got {handle} instead.")
+exit(ResourceVariable(trainable=self.trainable,
+                        shape=self.shape,
+                        dtype=self.dtype,
+                        handle=handle))
+

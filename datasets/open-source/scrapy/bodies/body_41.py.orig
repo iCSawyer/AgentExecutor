@@ -1,0 +1,4 @@
+_print_header(settings, inproject)
+print(f"Unknown command: {cmdname}\n")
+print('Use "scrapy" to see available commands')
+

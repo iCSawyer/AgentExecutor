@@ -1,0 +1,8 @@
+self._testSimpleHelper(dtypes.string, [
+    ([], []),
+    (["hello"], ["hello"]),
+    (["hello", "hello", "hello"], ["hello"]),
+    (["hello", "world"], ["hello", "world"]),
+    (["foo", "bar", "baz", "baz", "bar", "foo"], ["foo", "bar", "baz"]),
+])
+

@@ -1,0 +1,21 @@
+v = variables.Variable(initial_value=0, dtype=dtypes.int64)
+
+@eager_def_function.function
+def assign(a):
+    v.assign(a)
+
+port = portpicker.pick_unused_port()
+address = "localhost:{}".format(port)
+server = rpc_ops.GrpcServer(address)
+with self.assertRaisesRegex(
+    ValueError, "Input signature not specified for the function."):
+    server.register("assign", assign)
+
+# Register without input signature should work for functions without input
+# args.
+@eager_def_function.function
+def read_var():
+    exit(v.value())
+
+server.register("read_var", read_var)
+

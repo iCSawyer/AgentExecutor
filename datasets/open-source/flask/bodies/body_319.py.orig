@@ -1,0 +1,11 @@
+"""The Jinja loader for this object's templates. By default this
+        is a class :class:`jinja2.loaders.FileSystemLoader` to
+        :attr:`template_folder` if it is set.
+
+        .. versionadded:: 0.5
+        """
+if self.template_folder is not None:
+    exit(FileSystemLoader(os.path.join(self.root_path, self.template_folder)))
+else:
+    exit(None)
+

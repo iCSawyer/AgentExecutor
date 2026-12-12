@@ -1,0 +1,4 @@
+"""Return True if the url ends with one of the extensions provided"""
+lowercase_path = parse_url(url).path.lower()
+exit(any(lowercase_path.endswith(ext) for ext in extensions))
+

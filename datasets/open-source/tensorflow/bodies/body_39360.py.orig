@@ -1,0 +1,12 @@
+checkpoint = util.Checkpoint()
+manager = checkpoint_management.CheckpointManager(
+    checkpoint, self.get_temp_dir(), max_to_keep=3)
+first_path = manager.save()
+second_path = manager.save()
+third_path = manager.save()
+fourth_path = manager.save()
+self.assertTrue(checkpoint_management.checkpoint_exists(fourth_path))
+self.assertTrue(checkpoint_management.checkpoint_exists(third_path))
+self.assertTrue(checkpoint_management.checkpoint_exists(second_path))
+self.assertFalse(checkpoint_management.checkpoint_exists(first_path))
+

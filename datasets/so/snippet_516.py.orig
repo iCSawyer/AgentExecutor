@@ -1,0 +1,2 @@
+first_key, *rest_keys = mydict
+

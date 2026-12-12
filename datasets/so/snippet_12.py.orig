@@ -1,0 +1,3 @@
+a[start:end:step]
+# for(i = start; i < end; i += step)
+

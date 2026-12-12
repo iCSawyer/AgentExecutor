@@ -1,0 +1,9 @@
+class Gouda(Cheese):
+    def __init__(self):
+        super(Gouda).__init__(num_holes=10)
+
+
+class Parmesan(Cheese):
+    def __init__(self):
+        super(Parmesan).__init__(num_holes=15) 
+

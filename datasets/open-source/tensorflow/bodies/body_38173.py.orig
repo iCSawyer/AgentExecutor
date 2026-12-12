@@ -1,0 +1,11 @@
+np_ans = real + (1j) * imag
+
+with test_util.device(use_gpu=use_gpu):
+    real = ops.convert_to_tensor(real)
+    imag = ops.convert_to_tensor(imag)
+    tf_ans = math_ops.complex(real, imag)
+    out = self.evaluate(tf_ans)
+
+self.assertAllEqual(np_ans, out)
+self.assertShapeEqual(np_ans, tf_ans)
+

@@ -1,0 +1,14 @@
+x = array_ops.ones([1, 2, 3, 2], name="x")
+y = array_ops.ones([2, 3, 3], name="y")
+a1 = check_ops.assert_shapes([
+    (x, (Ellipsis, "N", "Q")),
+    (y, (Ellipsis, "N", "D")),
+])
+a2 = check_ops.assert_shapes([
+    (x, "*NQ"),
+    (y, "*ND"),
+])
+with ops.control_dependencies([a1, a2]):
+    out = array_ops.identity(x)
+self.evaluate(out)
+

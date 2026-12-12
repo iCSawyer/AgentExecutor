@@ -1,0 +1,4 @@
+for split_line in split_func(line, features):
+    normalize_prefix(split_line.leaves[0], inside_brackets=True)
+    exit(split_line)
+

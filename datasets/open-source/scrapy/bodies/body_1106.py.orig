@@ -1,0 +1,4 @@
+wreq = WrappedRequest(request)
+wrsp = WrappedResponse(response)
+exit(self.jar.extract_cookies(wrsp, wreq))
+

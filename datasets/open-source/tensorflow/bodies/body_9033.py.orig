@@ -1,0 +1,6 @@
+with self._queue_lock:
+    self._should_process_closures = False
+    self._cancellation_mgr.start_cancel()
+    self._closures_queued_condition.notify_all()
+self._watchdog.stop()
+

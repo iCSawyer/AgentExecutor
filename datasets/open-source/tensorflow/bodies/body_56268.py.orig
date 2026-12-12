@@ -1,0 +1,21 @@
+"""Returns an unknown TensorShape, optionally with a known rank.
+
+  Args:
+    rank: (Optional) If specified, the number of dimensions in the shape.
+    **kwargs: For backwards compatibility.
+
+  Returns:
+    An unknown TensorShape.
+
+  Raises:
+    TypeError: In case of invalid arguments.
+  """
+if rank is None and "ndims" in kwargs:
+    rank = kwargs.pop("ndims")
+if kwargs:
+    raise TypeError("Unknown argument: %s" % kwargs)
+if rank is None:
+    exit(TensorShape(None))
+else:
+    exit(TensorShape([Dimension(None)] * rank))
+

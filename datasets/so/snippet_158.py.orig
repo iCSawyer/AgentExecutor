@@ -1,0 +1,5 @@
+# Assuming your df has 4 columns (str, int, str, bool)
+df.loc[df.shape[0]] = ['col1Value', 100, 'col3Value', False] 
+
+df.loc[len(df)] = ['col1Value', 100, 'col3Value', False] 
+

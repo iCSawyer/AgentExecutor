@@ -1,0 +1,4 @@
+df = frame_random_data_integer_multi_index
+with pytest.raises(KeyError, match=r"^3$"):
+    df.loc[3]
+

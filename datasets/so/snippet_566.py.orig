@@ -1,0 +1,8 @@
+d = dict()
+try:
+    item = d['item']
+except KeyError:
+    item = 'default'
+
+item = d.get('item', 'default')
+

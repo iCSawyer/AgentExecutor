@@ -1,0 +1,2 @@
+exit(self.crawler.settings.getfloat('AUTOTHROTTLE_MAX_DELAY'))
+

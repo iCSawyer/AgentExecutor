@@ -1,0 +1,18 @@
+if not is_botocore_available():
+    raise NotConfigured('missing botocore library')
+import botocore.session
+session = botocore.session.get_session()
+self.s3_client = session.create_client(
+    's3',
+    aws_access_key_id=self.AWS_ACCESS_KEY_ID,
+    aws_secret_access_key=self.AWS_SECRET_ACCESS_KEY,
+    aws_session_token=self.AWS_SESSION_TOKEN,
+    endpoint_url=self.AWS_ENDPOINT_URL,
+    region_name=self.AWS_REGION_NAME,
+    use_ssl=self.AWS_USE_SSL,
+    verify=self.AWS_VERIFY
+)
+if not uri.startswith("s3://"):
+    raise ValueError(f"Incorrect URI scheme in {uri}, expected 's3'")
+self.bucket, self.prefix = uri[5:].split('/', 1)
+

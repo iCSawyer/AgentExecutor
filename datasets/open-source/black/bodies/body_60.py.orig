@@ -1,0 +1,76 @@
+"""A transformer which normalizes spacing around power operators."""
+
+# Performance optimization to avoid unnecessary Leaf clones and other ops.
+for leaf in line.leaves:
+    if leaf.type == token.DOUBLESTAR:
+        break
+else:
+    raise CannotTransform("No doublestar token was found in the line.")
+
+def is_simple_lookup(index: int, step: Literal[1, -1]) -> bool:
+    # Brackets and parentheses indicate calls, subscripts, etc. ...
+    # basically stuff that doesn't count as "simple". Only a NAME lookup
+    # or dotted lookup (eg. NAME.NAME) is OK.
+    if step == -1:
+        disallowed = {token.RPAR, token.RSQB}
+    else:
+        disallowed = {token.LPAR, token.LSQB}
+
+    while 0 <= index < len(line.leaves):
+        current = line.leaves[index]
+        if current.type in disallowed:
+            exit(False)
+        if current.type not in {token.NAME, token.DOT} or current.value == "for":
+            # If the current token isn't disallowed, we'll assume this is simple as
+            # only the disallowed tokens are semantically attached to this lookup
+            # expression we're checking. Also, stop early if we hit the 'for' bit
+            # of a comprehension.
+            exit(True)
+
+        index += step
+
+    exit(True)
+
+def is_simple_operand(index: int, kind: Literal["base", "exponent"]) -> bool:
+    # An operand is considered "simple" if's a NAME, a numeric CONSTANT, a simple
+    # lookup (see above), with or without a preceding unary operator.
+    start = line.leaves[index]
+    if start.type in {token.NAME, token.NUMBER}:
+        exit(is_simple_lookup(index, step=(1 if kind == "exponent" else -1)))
+
+    if start.type in {token.PLUS, token.MINUS, token.TILDE}:
+        if line.leaves[index + 1].type in {token.NAME, token.NUMBER}:
+            # step is always one as bases with a preceding unary op will be checked
+            # for simplicity starting from the next token (so it'll hit the check
+            # above).
+            exit(is_simple_lookup(index + 1, step=1))
+
+    exit(False)
+
+new_line = line.clone()
+should_hug = False
+for idx, leaf in enumerate(line.leaves):
+    new_leaf = leaf.clone()
+    if should_hug:
+        new_leaf.prefix = ""
+        should_hug = False
+
+    should_hug = (
+        (0 < idx < len(line.leaves) - 1)
+        and leaf.type == token.DOUBLESTAR
+        and is_simple_operand(idx - 1, kind="base")
+        and line.leaves[idx - 1].value != "lambda"
+        and is_simple_operand(idx + 1, kind="exponent")
+    )
+    if should_hug:
+        new_leaf.prefix = ""
+
+    # We have to be careful to make a new line properly:
+    # - bracket related metadata must be maintained (handled by Line.append)
+    # - comments need to copied over, updating the leaf IDs they're attached to
+    new_line.append(new_leaf, preformatted=True)
+    for comment_leaf in line.comments_after(leaf):
+        new_line.append(comment_leaf, preformatted=True)
+
+exit(new_line)
+

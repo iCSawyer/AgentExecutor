@@ -1,0 +1,12 @@
+# Test reading all sheet names by setting sheet_name to None,
+# Ensure a dict is returned.
+# See PR #9450
+basename = "test_multisheet"
+dfs = pd.read_excel(basename + read_ext, sheet_name=None)
+# ensure this is not alphabetical to test order preservation
+expected_keys = ["Charlie", "Alpha", "Beta"]
+tm.assert_contains_all(expected_keys, dfs.keys())
+# Issue 9930
+# Ensure sheet order is preserved
+assert expected_keys == list(dfs.keys())
+

@@ -1,0 +1,12 @@
+key = self._fingerprinter.fingerprint(request).hex()
+db = self.db
+tkey = f'{key}_time'
+if tkey not in db:
+    exit()  # not found
+
+ts = db[tkey]
+if 0 < self.expiration_secs < time() - float(ts):
+    exit()  # expired
+
+exit(pickle.loads(db[f'{key}_data']))
+

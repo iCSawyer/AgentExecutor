@@ -1,0 +1,17 @@
+text = "tf.batch_to_space_nd(input, block_shape, crops, name)"
+expected_text = "tf.batch_to_space(input, block_shape, crops, name)"
+_, unused_report, unused_errors, new_text = self._upgrade(text)
+self.assertEqual(new_text, expected_text)
+
+text = "tf.batch_to_space(input, crops, block_size, name)"
+expected_text = (
+    "tf.batch_to_space(input=input, crops=crops, block_shape=block_size, "
+    "name=name)")
+_, unused_report, unused_errors, new_text = self._upgrade(text)
+self.assertEqual(new_text, expected_text)
+
+text = "tf.manip.batch_to_space_nd(input, block_shape, crops, name)"
+expected_text = "tf.batch_to_space(input, block_shape, crops, name)"
+_, unused_report, unused_errors, new_text = self._upgrade(text)
+self.assertEqual(new_text, expected_text)
+

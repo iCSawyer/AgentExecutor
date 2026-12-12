@@ -1,0 +1,4 @@
+c.ravel()
+# or
+c.ravel().tolist()
+

@@ -1,0 +1,3 @@
+ax = _check_plot_works(Series(np.random.randn(10)).plot.bar, color="black")
+self._check_colors([ax.patches[0]], facecolors=["black"])
+

@@ -1,0 +1,7 @@
+"""Serialize data as JSON.
+
+        :param obj: The data to serialize.
+        :param kwargs: May be passed to the underlying JSON library.
+        """
+raise NotImplementedError
+

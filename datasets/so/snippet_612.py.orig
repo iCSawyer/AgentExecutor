@@ -1,0 +1,4 @@
+s = "hello"
+target = "l"
+last_pos = len(s) - 1 - s[::-1].index(target)
+

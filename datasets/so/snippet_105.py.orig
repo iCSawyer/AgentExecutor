@@ -1,0 +1,4 @@
+from speed_testpy import ScriptProfilerPy
+
+ScriptProfilerPy("path_to_your_script_to_test.py").Profiler()
+

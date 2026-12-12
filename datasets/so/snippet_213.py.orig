@@ -1,0 +1,9 @@
+import os
+
+if not os.environ.get("DEBUSSY"):
+    os.environ.setdefault("DEBUSSY","1")
+else:
+     os.environ["DEBUSSY"] = "1"
+
+print(os.environ["DEBUSSY"])
+

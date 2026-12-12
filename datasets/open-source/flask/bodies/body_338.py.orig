@@ -1,0 +1,3 @@
+self.register_error_handler(code_or_exception, f)
+exit(f)
+

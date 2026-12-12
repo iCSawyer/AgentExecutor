@@ -1,0 +1,32 @@
+"""Attempts to save a non-saveable iterator.
+
+    Args:
+      ds_fn: 0-argument function that returns a Dataset.
+      num_outputs: Total number of outputs expected from this Dataset.
+      error: Declared error when trying to save iterator.
+      break_point: Break point. Optional. Defaults to num_outputs/2.
+      sparse_tensors: Whether dataset is built from SparseTensor(s).
+
+    Raises:
+      AssertionError if any test fails.
+    """
+break_point = num_outputs // 2 if not break_point else break_point
+if context.executing_eagerly():
+    iterator = iter(ds_fn())
+    ckpt = tracking_util.Checkpoint(iterator=iterator)
+    for _ in range(break_point):
+        next(iterator)
+    with self.assertRaises(error):
+        ckpt.save(self._ckpt_path())
+else:
+    with ops.Graph().as_default() as g:
+        init_op, get_next_op, saver = self._build_graph(
+            ds_fn, sparse_tensors=sparse_tensors)
+        get_next_op = remove_variants(get_next_op)
+        with self.session(graph=g) as sess:
+            self._initialize(init_op, sess)
+            for _ in range(break_point):
+                sess.run(get_next_op)
+            with self.assertRaises(error):
+                self._save(sess, saver)
+

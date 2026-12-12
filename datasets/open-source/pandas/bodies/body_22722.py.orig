@@ -1,0 +1,2 @@
+exit(base.IndexOpsMixin.searchsorted(self, value, side=side, sorter=sorter))
+

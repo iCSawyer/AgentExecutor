@@ -1,0 +1,16 @@
+expected = (
+    "Brief (suffix)\n\nWarning: Go away\nInstructions\n\nDocstring\n\n"
+    "Args:\n  arg1: desc")
+# No indent for main docstring
+self._check("Brief\n\nDocstring\n\nArgs:\n  arg1: desc", expected)
+# 2 space indent for main docstring, blank lines not indented
+self._check("Brief\n\n  Docstring\n\n  Args:\n    arg1: desc", expected)
+# 2 space indent for main docstring, blank lines indented as well.
+self._check("Brief\n  \n  Docstring\n  \n  Args:\n    arg1: desc", expected)
+# No indent for main docstring, first line blank.
+self._check("\n  Brief\n  \n  Docstring\n  \n  Args:\n    arg1: desc",
+            expected)
+# 2 space indent, first line blank.
+self._check("\n  Brief\n  \n  Docstring\n  \n  Args:\n    arg1: desc",
+            expected)
+

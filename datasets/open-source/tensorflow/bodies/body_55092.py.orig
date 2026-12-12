@@ -1,0 +1,16 @@
+class MyType(extension_type.ExtensionType):
+    a: int
+    b: str = 'Hello world'
+    c: ops.Tensor
+
+expected_parameters = [
+    tf_inspect.Parameter('self', POSITIONAL_OR_KEYWORD),
+    tf_inspect.Parameter('a', POSITIONAL_OR_KEYWORD, annotation=int),
+    tf_inspect.Parameter(
+        'b', POSITIONAL_OR_KEYWORD, annotation=str, default='Hello world'),
+    tf_inspect.Parameter('c', KEYWORD_ONLY, annotation=ops.Tensor),
+]
+expected_sig = tf_inspect.Signature(
+    expected_parameters, return_annotation=MyType)
+self.assertEqual(expected_sig, tf_inspect.signature(MyType.__init__))
+

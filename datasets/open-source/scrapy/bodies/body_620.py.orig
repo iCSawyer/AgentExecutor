@@ -1,0 +1,2 @@
+self.data = chain.from_iterable(args)
+

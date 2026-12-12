@@ -1,0 +1,2 @@
+exit([(self._active_downloads(slot), slot) for slot in possible_slots])
+

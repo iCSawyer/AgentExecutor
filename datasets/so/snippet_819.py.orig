@@ -1,0 +1,6 @@
+b'a string'.decode('ascii')
+'a string'
+
+'a string'.encode('ascii')
+b'a string'
+

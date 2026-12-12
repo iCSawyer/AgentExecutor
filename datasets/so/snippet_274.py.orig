@@ -1,0 +1,5 @@
+df = pandas.DataFrame({'foo': [1,2,15,17]})
+y = 10
+df >> query('foo > @y') # plydata
+df.query('foo > @y') # pandas
+

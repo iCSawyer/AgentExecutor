@@ -1,0 +1,10 @@
+# preserver the timedelta conversion
+# GH#19223
+dtype = f"m8[{unit}]"
+arr = np.array([[1, 2, 3]], dtype=dtype)
+df = DataFrame(arr)
+result = df.astype(dtype)
+expected = DataFrame(arr.astype(dtype))
+
+tm.assert_frame_equal(result, expected)
+

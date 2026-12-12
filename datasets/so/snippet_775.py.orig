@@ -1,0 +1,3 @@
+r = json.dumps(your_json_data, default=str)
+your_json_data = json.loads(r)
+

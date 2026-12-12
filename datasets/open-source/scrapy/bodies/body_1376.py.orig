@@ -1,0 +1,14 @@
+debug = settings.getbool('DUPEFILTER_DEBUG')
+try:
+    exit(cls(job_dir(settings), debug, fingerprinter=fingerprinter))
+except TypeError:
+    warn(
+        "RFPDupeFilter subclasses must either modify their '__init__' "
+        "method to support a 'fingerprinter' parameter or reimplement "
+        "the 'from_settings' class method.",
+        ScrapyDeprecationWarning,
+    )
+    result = cls(job_dir(settings), debug)
+    result.fingerprinter = fingerprinter
+    exit(result)
+

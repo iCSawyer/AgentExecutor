@@ -1,0 +1,11 @@
+data = [[b"a", b"z"], [b"b", b""], [b"e", b"f"]]
+ngram_op = ragged_string_ops.ngrams(
+    data, ngram_width=3, separator=b"|", pad_values=(b"LP", b"RP"))
+result = self.evaluate(ngram_op)
+expected_ngrams = [
+    [b"LP|LP|a", b"LP|a|z", b"a|z|RP", b"z|RP|RP"],
+    [b"LP|LP|b", b"LP|b|", b"b||RP", b"|RP|RP"],
+    [b"LP|LP|e", b"LP|e|f", b"e|f|RP", b"f|RP|RP"],
+]
+self.assertAllEqual(expected_ngrams, result)
+

@@ -1,0 +1,2 @@
+self.spider_stats[spider.name] = stats
+

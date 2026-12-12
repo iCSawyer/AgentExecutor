@@ -1,0 +1,3 @@
+d = self._stats
+d[key] = d.setdefault(key, start) + count
+

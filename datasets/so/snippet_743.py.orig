@@ -1,0 +1,4 @@
+print(foo = 1+3)
+
+class Foo(Bar): pass
+

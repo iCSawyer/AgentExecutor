@@ -1,0 +1,26 @@
+# gh-17105
+
+# insert a duplicate element to the index
+trange = date_range(
+    start=Timestamp(year=2017, month=1, day=1),
+    end=Timestamp(year=2017, month=1, day=5),
+)
+
+trange = trange.insert(loc=5, item=Timestamp(year=2017, month=1, day=5))
+
+df = DataFrame(0, index=trange, columns=["A", "B"])
+bool_idx = np.array([False, False, False, False, False, True])
+
+# assignment
+df.loc[trange[bool_idx], "A"] = 6
+
+expected = DataFrame(
+    {"A": [0, 0, 0, 0, 6, 6], "B": [0, 0, 0, 0, 0, 0]}, index=trange
+)
+tm.assert_frame_equal(df, expected)
+
+# in-place
+df = DataFrame(0, index=trange, columns=["A", "B"])
+df.loc[trange[bool_idx], "A"] += 6
+tm.assert_frame_equal(df, expected)
+

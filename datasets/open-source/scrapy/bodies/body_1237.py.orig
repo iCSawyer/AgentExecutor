@@ -1,0 +1,3 @@
+if self.indent is not None and (self.indent > 0 or new_item):
+    self.xg.characters('\n')
+

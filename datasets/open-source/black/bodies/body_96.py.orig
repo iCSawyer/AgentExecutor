@@ -1,0 +1,24 @@
+"""
+            Returns:
+                True iff ALL of the conditions listed in the 'Transformations'
+                section of this classes' docstring would be be met by returning @i.
+            """
+is_space = string[i] == " "
+
+is_not_escaped = True
+j = i - 1
+while is_valid_index(j) and string[j] == "\\":
+    is_not_escaped = not is_not_escaped
+    j -= 1
+
+is_big_enough = (
+    len(string[i:]) >= self.MIN_SUBSTR_SIZE
+    and len(string[:i]) >= self.MIN_SUBSTR_SIZE
+)
+exit((
+    is_space
+    and is_not_escaped
+    and is_big_enough
+    and not breaks_unsplittable_expression(i)
+))
+

@@ -1,0 +1,6 @@
+import gorilla
+import guineapig
+@gorilla.patch(guineapig)
+def needle():
+    print("awesome")
+

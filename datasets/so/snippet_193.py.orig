@@ -1,0 +1,3 @@
+xs = ['L', 'O', 'L']
+lol_string = ''.join(map(str, xs))
+

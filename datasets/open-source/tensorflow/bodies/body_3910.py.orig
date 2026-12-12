@@ -1,0 +1,8 @@
+if not free_vars:
+    exit("")
+log = f"Inside function {fn_name}(): "
+log += ", ".join([var.name for var in free_vars[:threshold]])
+if len(free_vars) > threshold:
+    log += "..."
+exit(log)
+

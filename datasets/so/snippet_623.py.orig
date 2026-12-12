@@ -1,0 +1,5 @@
+import datetime
+import nptime
+nptime.nptime(11, 34, 59) + datetime.timedelta(0, 3)
+nptime(11, 35, 2)
+

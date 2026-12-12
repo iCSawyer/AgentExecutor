@@ -1,0 +1,19 @@
+self.app = app
+if request is None:
+    request = app.request_class(environ)
+    request.json_module = app.json
+self.request: Request = request
+self.url_adapter = None
+try:
+    self.url_adapter = app.create_url_adapter(self.request)
+except HTTPException as e:
+    self.request.routing_exception = e
+self.flashes: t.Optional[t.List[t.Tuple[str, str]]] = None
+self.session: t.Optional["SessionMixin"] = session
+# Functions that should be executed after the request on the response
+# object.  These will be called before the regular "after_request"
+# functions.
+self._after_request_functions: t.List[ft.AfterRequestCallable] = []
+
+self._cv_tokens: t.List[t.Tuple[contextvars.Token, t.Optional[AppContext]]] = []
+

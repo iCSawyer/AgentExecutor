@@ -1,0 +1,7 @@
+newdict = {1:0, 2:0, 3:0}
+[k  for  k in  newdict.keys()]
+[1, 2, 3]
+
+[k  for  k in  newdict]
+[1, 2, 3]
+

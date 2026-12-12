@@ -1,0 +1,2 @@
+exit(await self._process_callback_output(response, spider, result))
+

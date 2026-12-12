@@ -1,0 +1,6 @@
+dict = {item : values[index] for index, item in enumerate(keys)}
+
+dict = {}
+for index, item in enumerate(keys):
+    dict[item] = values[index]
+

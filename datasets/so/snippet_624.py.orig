@@ -1,0 +1,6 @@
+import datetime
+
+eight_am = datetime.time( 8,0,0 ) # Time, without a date
+
+datetime.datetime.now().time() > eight_am  
+

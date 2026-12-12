@@ -1,0 +1,3 @@
+url = "www.example.com"
+new_url = url[:url.rfind(".")]
+

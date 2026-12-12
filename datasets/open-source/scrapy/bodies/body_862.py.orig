@@ -1,0 +1,7 @@
+agent = ScrapyH2Agent(
+    context_factory=self._context_factory,
+    pool=self._pool,
+    crawler=self._crawler,
+)
+exit(agent.download_request(request, spider))
+

@@ -1,0 +1,4 @@
+tz = str.format('{0:+06.2f}', float(time.altzone) / 3600)
+
+tz = str.format('{0:+06.2f}', -float(time.altzone) / 3600)
+

@@ -1,0 +1,3 @@
+p = SomeClass(param1=_param1_value)
+self.assertTrue(isinstance(p, SomeClass))
+

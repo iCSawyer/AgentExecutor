@@ -1,0 +1,5 @@
+def isStr(o):
+    return repr(o)[-1] in '\'"'
+
+repr(o)[-1:].replace('"', "'") == "'"
+

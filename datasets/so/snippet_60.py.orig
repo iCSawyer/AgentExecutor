@@ -1,0 +1,5 @@
+sys.path.append('c:\\tools\\mydir')
+sys.path.append('..\\mytools')
+sys.path.append('c:/tools/mydir')
+sys.path.append('../mytools')
+

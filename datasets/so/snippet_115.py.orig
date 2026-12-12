@@ -1,0 +1,4 @@
+from foo import *
+
+__all__ = ('some_name',)
+

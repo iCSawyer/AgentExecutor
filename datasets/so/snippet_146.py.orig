@@ -1,0 +1,19 @@
+words=input("Enter the word to test")
+# If I have a user enter discontinous threads it becomes a problem
+# input = "   he llo, ho w are y ou  "
+n=words.strip()
+print(n)
+# output "he llo, ho w are y ou" - only leading & trailing spaces are removed 
+
+def whitespace(words):
+    r=words.replace(' ','') # removes all whitespace
+    n=r.replace(',','|') # other uses of replace
+    return n
+def run():
+    words=input("Enter the word to test") # take user input
+    m=whitespace(words) #encase the def in run() to imporve usability on various functions
+    o=m.count('f') # for testing
+    return m,o
+print(run())
+output- ('hello|howareyou', 0)
+

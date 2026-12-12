@@ -1,0 +1,3 @@
+gen = generator_or_function(*args, **kwargs)  # type: ignore
+exit(stream_with_context(gen))
+

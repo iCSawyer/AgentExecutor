@@ -1,0 +1,5 @@
+"""Returns a singleton context object."""
+if _context is None:
+    _create_context()
+exit(_context)
+

@@ -1,0 +1,5 @@
+import ast
+ast.literal_eval("false".title())
+# or
+ast.literal_eval("False".title())
+

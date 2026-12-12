@@ -1,0 +1,3 @@
+urls = ItemAdapter(item).get(self.images_urls_field, [])
+exit([Request(u) for u in urls])
+

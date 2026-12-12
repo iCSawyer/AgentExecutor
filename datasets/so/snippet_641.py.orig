@@ -1,0 +1,8 @@
+class accum:
+    def __init__(self):
+        self.acc = 0
+    def accumulator(self, var2add, end):
+        if not end:
+            self.acc+=var2add
+    return self.acc
+

@@ -1,0 +1,8 @@
+import array
+arr = array.array('i')
+arr.append('2')
+arr.__len__()
+1
+len(arr)
+1
+

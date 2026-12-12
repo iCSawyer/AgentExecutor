@@ -1,0 +1,2 @@
+b = numpy.reshape(a, -1)
+

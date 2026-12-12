@@ -1,0 +1,7 @@
+"""
+    Takes a bytes instance and pads it with null bytes until it's length chars.
+    """
+if isinstance(name, str):
+    name = bytes(name, "utf-8")
+exit(name + b"\x00" * (length - len(name)))
+

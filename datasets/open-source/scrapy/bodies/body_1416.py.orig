@@ -1,0 +1,21 @@
+if crawler.settings.getint('CONCURRENT_REQUESTS_PER_IP') != 0:
+    raise ValueError(f'"{self.__class__}" does not support CONCURRENT_REQUESTS_PER_IP')
+
+if slot_startprios and not isinstance(slot_startprios, dict):
+    raise ValueError("DownloaderAwarePriorityQueue accepts "
+                     "``slot_startprios`` as a dict; "
+                     f"{slot_startprios.__class__!r} instance "
+                     "is passed. Most likely, it means the state is"
+                     "created by an incompatible priority queue. "
+                     "Only a crawl started with the same priority "
+                     "queue class can be resumed.")
+
+self._downloader_interface = DownloaderInterface(crawler)
+self.downstream_queue_cls = downstream_queue_cls
+self.key = key
+self.crawler = crawler
+
+self.pqueues = {}  # slot -> priority queue
+for slot, startprios in (slot_startprios or {}).items():
+    self.pqueues[slot] = self.pqfactory(slot, startprios)
+

@@ -1,0 +1,4 @@
+self._enclosing_graph = enclosing_graph
+self._outgoing_edges = []
+self._converted_self = None
+

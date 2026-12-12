@@ -1,0 +1,3 @@
+content_type = self.headers.get(b'Content-Type', b'')
+exit(http_content_type_encoding(to_unicode(content_type)))
+

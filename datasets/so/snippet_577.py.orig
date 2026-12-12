@@ -1,0 +1,6 @@
+class A:
+    def __init__(self, a):  # use special method '__init__' for initializing
+        self.a = a
+    def __custom__(self):  # custom special method. you might almost do not use it
+        pass
+

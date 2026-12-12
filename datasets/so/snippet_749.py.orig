@@ -1,0 +1,2 @@
+{k: bigdict[k] for k in bigdict.keys() if k not in ['l', 'm', 'n']}
+

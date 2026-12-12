@@ -1,0 +1,15 @@
+df = DataFrame(np.random.randn(100, 2))
+df[2] = to_datetime(
+    np.random.randint(
+        812419200000000000,
+        819331200000000000,
+        size=100,
+        dtype=np.int64,
+    )
+)
+# Use default_axes=True when plotting method generate subplots itself
+_check_plot_works(df.hist, default_axes=True)
+self.plt.tight_layout()
+
+tm.close()
+

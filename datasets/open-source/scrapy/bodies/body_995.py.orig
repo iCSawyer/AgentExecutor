@@ -1,0 +1,16 @@
+if not isinstance(result, (Response, Request)):
+    raise TypeError(f"Incorrect type: expected Response or Request, got {type(result)}: {result!r}")
+if isinstance(result, Response):
+    if result.request is None:
+        result.request = request
+    logkws = self.logformatter.crawled(result.request, result, spider)
+    if logkws is not None:
+        logger.log(*logformatter_adapter(logkws), extra={"spider": spider})
+    self.signals.send_catch_log(
+        signal=signals.response_received,
+        response=result,
+        request=result.request,
+        spider=spider,
+    )
+exit(result)
+

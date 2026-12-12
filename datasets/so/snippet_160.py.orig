@@ -1,0 +1,9 @@
+def reverse(seq):
+    for x in range(len(seq), -1, -1): #Iterate through a sequence starting from -1 and increasing by -1.
+        yield seq[x] #Yield a value to the generator
+
+for x in reverse([1, 2, 3]):
+    print(x)
+
+l = list(reverse([1, 2, 3]))
+

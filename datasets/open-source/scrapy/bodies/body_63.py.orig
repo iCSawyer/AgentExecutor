@@ -1,0 +1,4 @@
+self.crawler = crawler
+self.settings = crawler.settings
+crawler.signals.connect(self.close, signals.spider_closed)
+

@@ -1,0 +1,16 @@
+# GH 7124
+df = DataFrame({"a": [1, 2], "b": ["b1", "b2"]})
+result = df.to_latex(index=False, header=False)
+expected = _dedent(
+    r"""
+            \begin{tabular}{rl}
+            \toprule
+            \midrule
+            1 & b1 \\
+            2 & b2 \\
+            \bottomrule
+            \end{tabular}
+            """
+)
+assert result == expected
+

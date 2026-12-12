@@ -1,0 +1,2 @@
+DATA is not None and isinstance(DATA, pd.DataFrame) and not DATA.empty
+

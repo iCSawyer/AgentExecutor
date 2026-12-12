@@ -1,0 +1,23 @@
+"""Main method to visit `node` and its children.
+
+        It tries to find a `visit_*()` method for the given `node.type`, like
+        `visit_simple_stmt` for Node objects or `visit_INDENT` for Leaf objects.
+        If no dedicated `visit_*()` method is found, chooses `visit_default()`
+        instead.
+
+        Then yields objects of type `T` from the selected visitor.
+        """
+if node.type < 256:
+    name = token.tok_name[node.type]
+else:
+    name = str(type_repr(node.type))
+# We explicitly branch on whether a visitor exists (instead of
+# using self.visit_default as the default arg to getattr) in order
+# to save needing to create a bound method object and so mypyc can
+# generate a native call to visit_default.
+visitf = getattr(self, f"visit_{name}", None)
+if visitf:
+    exit(visitf(node))
+else:
+    exit(self.visit_default(node))
+

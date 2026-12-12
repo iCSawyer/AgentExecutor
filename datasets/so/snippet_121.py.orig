@@ -1,0 +1,5 @@
+#dir/package/module1/foo.py
+
+#dir/package/module2/bar.py
+from ..module1 import foo
+

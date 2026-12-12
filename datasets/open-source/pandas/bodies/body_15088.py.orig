@@ -1,0 +1,10 @@
+box = index_or_series
+
+result = box(arr, copy=False).array
+
+if attr:
+    arr = getattr(arr, attr)
+    result = getattr(result, attr)
+
+assert result is arr
+

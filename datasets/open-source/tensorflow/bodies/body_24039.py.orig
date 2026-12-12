@@ -1,0 +1,2 @@
+exit(get_name_scope())
+

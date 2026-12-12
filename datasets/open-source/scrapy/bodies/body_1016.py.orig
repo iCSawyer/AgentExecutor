@@ -1,0 +1,14 @@
+recovered: Union[MutableChain, MutableAsyncChain]
+if isinstance(result, AsyncIterable):
+    recovered = MutableAsyncChain()
+else:
+    recovered = MutableChain()
+result = self._evaluate_iterable(response, spider, result, 0, recovered)
+result = await maybe_deferred_to_future(self._process_spider_output(response, spider, result))
+if isinstance(result, AsyncIterable):
+    exit(MutableAsyncChain(result, recovered))
+if isinstance(recovered, AsyncIterable):
+    recovered_collected = await collect_asyncgen(recovered)
+    recovered = MutableChain(recovered_collected)
+exit(MutableChain(result, recovered))  # type: ignore[arg-type]
+

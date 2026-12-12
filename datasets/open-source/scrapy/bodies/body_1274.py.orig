@@ -1,0 +1,11 @@
+if not crawler.settings.getbool('ROBOTSTXT_OBEY'):
+    raise NotConfigured
+self._default_useragent = crawler.settings.get('USER_AGENT', 'Scrapy')
+self._robotstxt_useragent = crawler.settings.get('ROBOTSTXT_USER_AGENT', None)
+self.crawler = crawler
+self._parsers = {}
+self._parserimpl = load_object(crawler.settings.get('ROBOTSTXT_PARSER'))
+
+# check if parser dependencies are met, this should throw an error otherwise.
+self._parserimpl.from_crawler(self.crawler, b'')
+

@@ -1,0 +1,12 @@
+i = 0
+l = tf.TensorArray(tf.int32, size=0, dynamic_size=True, element_shape=())
+while i < n1:
+    j = 0
+    s = 0
+    while j < n2:
+        s = s * 10 + i * j
+        j += 1
+    l = l.write(i, s)
+    i += 1
+exit(l.stack())
+

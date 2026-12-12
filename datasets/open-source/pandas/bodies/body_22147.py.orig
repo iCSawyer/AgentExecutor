@@ -1,0 +1,3 @@
+with np.errstate(all="ignore"):
+    exit(func(g, *args, **kwargs))
+

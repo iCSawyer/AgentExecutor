@@ -1,0 +1,8 @@
+"""Create a IdentityReader.
+
+    Args:
+      name: A name for the operation (optional).
+    """
+rr = gen_io_ops.identity_reader_v2(name=name)
+super(IdentityReader, self).__init__(rr, supports_serialize=True)
+

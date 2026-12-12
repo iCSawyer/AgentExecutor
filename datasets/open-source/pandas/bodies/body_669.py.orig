@@ -1,0 +1,5 @@
+# see gh-18584
+arr = np.array([value], dtype=object)
+result = lib.maybe_convert_objects(arr)
+tm.assert_numpy_array_equal(arr, result)
+

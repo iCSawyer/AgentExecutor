@@ -1,0 +1,6 @@
+self._protocolFactory = protocolFactory
+connectDeferred = super().connect(protocolFactory)
+connectDeferred.addCallback(self.requestTunnel)
+connectDeferred.addErrback(self.connectFailed)
+exit(self._tunnelReadyDeferred)
+

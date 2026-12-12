@@ -1,0 +1,8 @@
+x = "Hello World!"
+x
+'Hello World!'
+x[:]
+'Hello World!'
+x==x[:]
+True
+

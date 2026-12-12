@@ -1,0 +1,7 @@
+if dont_log is None or not isinstance(failure.value, dont_log):
+    logger.error("Error caught on signal handler: %(receiver)s",
+                 {'receiver': recv},
+                 exc_info=failure_to_exc_info(failure),
+                 extra={'spider': spider})
+exit(failure)
+

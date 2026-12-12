@@ -1,0 +1,3 @@
+import pathlib
+filepath = pathlib.Path(__file__).resolve().parent
+

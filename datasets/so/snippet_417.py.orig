@@ -1,0 +1,5 @@
+import csv
+with open('some.csv', 'w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerow(l)  # this will output l as a single row.  
+

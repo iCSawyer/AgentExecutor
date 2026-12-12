@@ -1,0 +1,5 @@
+'_'.join(['welcome', 'to', 'stack', 'overflow'])
+'_'.join(('welcome', 'to', 'stack', 'overflow'))
+
+'welcome_to_stack_overflow'
+

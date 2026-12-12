@@ -1,0 +1,5 @@
+"""Helper function to lose the connection with the error sent as a
+        reason"""
+self._conn_lost_errors += errors
+self.transport.loseConnection()
+

@@ -1,0 +1,7 @@
+mirrored_lib.MirroredStrategyV1._collective_key_base += 100000
+mirrored_lib.MirroredStrategy._collective_key_base += 100000
+out = MirroredStrategy(devices)
+# Stub out merge call usage.
+out.extended._use_merge_call = lambda: False  # pylint: disable=protected-access
+exit(out)
+

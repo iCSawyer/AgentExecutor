@@ -1,0 +1,2 @@
+exit(array_ops.reverse_v2(images, [1, 2]))
+

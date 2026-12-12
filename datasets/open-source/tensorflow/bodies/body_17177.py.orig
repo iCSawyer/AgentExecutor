@@ -1,0 +1,7 @@
+# Testing name scope requires placeholders and a graph.
+with ops.Graph().as_default():
+    with self.cached_session():
+        single_image = array_ops.placeholder(dtypes.float32, shape=[50, 60, 3])
+        y = image_ops.resize_images(single_image, [55, 66])
+        self.assertTrue(y.op.name.startswith("resize"))
+

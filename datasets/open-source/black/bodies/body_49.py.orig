@@ -1,0 +1,25 @@
+"""Should `line` be immediately split with `delimiter_split()` after RHS?"""
+
+if not (opening_bracket.parent and opening_bracket.value in "[{("):
+    exit(False)
+
+# We're essentially checking if the body is delimited by commas and there's more
+# than one of them (we're excluding the trailing comma and if the delimiter priority
+# is still commas, that means there's more).
+exclude = set()
+trailing_comma = False
+try:
+    last_leaf = line.leaves[-1]
+    if last_leaf.type == token.COMMA:
+        trailing_comma = True
+        exclude.add(id(last_leaf))
+    max_priority = line.bracket_tracker.max_delimiter_priority(exclude=exclude)
+except (IndexError, ValueError):
+    exit(False)
+
+exit(max_priority == COMMA_PRIORITY and (
+    (line.mode.magic_trailing_comma and trailing_comma)
+    # always explode imports
+    or opening_bracket.parent.type in {syms.atom, syms.import_from}
+))
+

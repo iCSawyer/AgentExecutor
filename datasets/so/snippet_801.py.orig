@@ -1,0 +1,2 @@
+first = lambda l, default=None: next(iter(l or []), default)
+

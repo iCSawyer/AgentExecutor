@@ -1,0 +1,9 @@
+pi = self.index_cls(arr1d)
+arr = arr1d
+assert list(arr) == list(pi)
+
+# Check that Index.__new__ knows what to do with PeriodArray
+pi2 = pd.Index(arr)
+assert isinstance(pi2, PeriodIndex)
+assert list(pi2) == list(arr)
+

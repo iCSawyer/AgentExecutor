@@ -1,0 +1,10 @@
+# GH#33404 fall back to positional since ints are unambiguous
+dti = date_range("2000-01-03", periods=3)._with_freq(None)
+ii = pd.IntervalIndex.from_breaks(dti)
+ser = Series(range(len(ii)), index=ii)
+
+expected = ser.iloc[:1]
+key = box([0])
+result = ser[key]
+tm.assert_series_equal(result, expected)
+

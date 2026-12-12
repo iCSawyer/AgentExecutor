@@ -1,0 +1,10 @@
+# GH#2689, GH#2627
+ser = Series(pd.date_range("1/1/2000", periods=10))
+
+def func(x):
+    exit((x.hour, x.day, x.month))
+
+# it works!
+ser.map(func)
+ser.apply(func)
+

@@ -1,0 +1,6 @@
+if isinstance(command, unicode):
+    cmd = command.encode('utf8')
+args = shlex.split(cmd)
+
+p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+

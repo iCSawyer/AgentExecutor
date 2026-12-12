@@ -1,0 +1,51 @@
+def PreIncrement(name, local={}):
+    #Equivalent to ++name
+    if name in local:
+        local[name]+=1
+        return local[name]
+    globals()[name]+=1
+    return globals()[name]
+
+def PostIncrement(name, local={}):
+    #Equivalent to name++
+    if name in local:
+        local[name]+=1
+        return local[name]-1
+    globals()[name]+=1
+    return globals()[name]-1
+
+x = 1
+y = PreIncrement('x') #y and x are both 2
+a = 1
+b = PostIncrement('a') #b is 1 and a is 2
+
+x = 1
+def test():
+    x = 10
+    y = PreIncrement('x') #y will be 2, local x will be still 10 and global x will be changed to 2
+    z = PreIncrement('x', locals()) #z will be 11, local x will be 11 and global x will be unaltered
+test()
+
+x = 1
+print(PreIncrement('x'))   #print(x+=1) is illegal!
+
+x = 1
+x+=1
+print(x)
+
+def PreDecrement(name, local={}):
+    #Equivalent to --name
+    if name in local:
+        local[name]-=1
+        return local[name]
+    globals()[name]-=1
+    return globals()[name]
+
+def PostDecrement(name, local={}):
+    #Equivalent to name--
+    if name in local:
+        local[name]-=1
+        return local[name]+1
+    globals()[name]-=1
+    return globals()[name]+1
+

@@ -1,0 +1,4 @@
+self.counter['itemcount'] += 1
+if self.counter['itemcount'] == self.close_on['itemcount']:
+    self.crawler.engine.close_spider(spider, 'closespider_itemcount')
+

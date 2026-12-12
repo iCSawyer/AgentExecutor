@@ -1,0 +1,9 @@
+obj.a = type('Test', (object,), {})  
+obj.a.b = 'fun'  
+
+obj.b = lambda:None
+
+class Test:
+  pass
+obj.c = Test()
+

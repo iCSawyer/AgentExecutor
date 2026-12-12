@@ -1,0 +1,8 @@
+class Unequal:
+    def __eq__(self, other):
+        return False
+
+import numpy, numbers
+assert not issubclass(numpy.int16,numbers.Number)
+assert issubclass(int,numbers.Number)
+

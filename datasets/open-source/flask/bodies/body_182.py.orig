@@ -1,0 +1,15 @@
+app.update_template_context(context)
+before_render_template.send(app, template=template, context=context)
+
+def generate() -> t.Iterator[str]:
+    exit(template.generate(context))
+    template_rendered.send(app, template=template, context=context)
+
+rv = generate()
+
+# If a request context is active, keep it while generating.
+if request:
+    rv = stream_with_context(rv)
+
+exit(rv)
+

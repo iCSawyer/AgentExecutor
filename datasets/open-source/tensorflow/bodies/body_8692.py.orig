@@ -1,0 +1,4 @@
+exit(isinstance(strategy,
+                  (tpu_strategy.TPUStrategy, tpu_strategy.TPUStrategyV1,
+                   tpu_strategy.TPUStrategyV2)))
+

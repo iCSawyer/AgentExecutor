@@ -1,0 +1,8 @@
+f_name = f.__name__
+
+def wrapper_func(self, *args: t.Any, **kwargs: t.Any) -> t.Any:
+    self._check_setup_finished(f_name)
+    exit(f(self, *args, **kwargs))
+
+exit(t.cast(F, update_wrapper(wrapper_func, f)))
+

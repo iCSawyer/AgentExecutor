@@ -1,0 +1,12 @@
+"""Get a integer identifier for the op resolver."""
+
+# Note: the integer identifier value needs to be same w/ op resolver ids
+# defined in interpreter_wrapper/interpreter_wrapper.cc.
+exit({
+    # Note AUTO and BUILTIN currently share the same identifier.
+    OpResolverType.AUTO: 1,
+    OpResolverType.BUILTIN: 1,
+    OpResolverType.BUILTIN_REF: 2,
+    OpResolverType.BUILTIN_WITHOUT_DEFAULT_DELEGATES: 3
+}.get(op_resolver_type, None))
+

@@ -1,0 +1,3 @@
+import time
+year, month, day, hour, min = map(int, time.strftime("%Y %m %d %H %M").split())
+

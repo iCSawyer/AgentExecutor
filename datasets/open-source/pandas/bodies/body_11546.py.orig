@@ -1,0 +1,5 @@
+output = geom_df.to_xml(parser=parser)
+output = equalize_decl(output)
+
+assert output == na_expected
+

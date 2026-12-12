@@ -1,0 +1,4 @@
+f = open('xyz.log', 'a', 0)
+
+sys.stdout = open('out.log', 'a', 0)
+

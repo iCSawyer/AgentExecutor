@@ -1,0 +1,10 @@
+import warnings
+
+warnings.warn(
+    "'session_cookie_name' is deprecated and will be removed in Flask 2.3. Use"
+    " 'SESSION_COOKIE_NAME' in 'app.config' instead.",
+    DeprecationWarning,
+    stacklevel=2,
+)
+self.config["SESSION_COOKIE_NAME"] = value
+

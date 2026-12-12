@@ -1,0 +1,6 @@
+isinstance(True, int)
+
+isinstance(False, int)
+
+type(True) == int
+

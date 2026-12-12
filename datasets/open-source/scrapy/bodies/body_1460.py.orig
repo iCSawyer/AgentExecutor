@@ -1,0 +1,17 @@
+try:
+    addresses = dnscache[hostName]
+except KeyError:
+    exit(self.original_resolver.resolveHostName(
+        _CachingResolutionReceiver(resolutionReceiver, hostName),
+        hostName,
+        portNumber,
+        addressTypes,
+        transportSemantics,
+    ))
+else:
+    resolutionReceiver.resolutionBegan(HostResolution(hostName))
+    for addr in addresses:
+        resolutionReceiver.addressResolved(addr)
+    resolutionReceiver.resolutionComplete()
+    exit(resolutionReceiver)
+

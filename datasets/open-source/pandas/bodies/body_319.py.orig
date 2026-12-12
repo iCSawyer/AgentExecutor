@@ -1,0 +1,7 @@
+df = DataFrame(np.random.randn(5, 2), columns=list("ab"))
+# single assignment - new variable
+expected = df.copy()
+expected["c"] = expected["a"] + expected["b"]
+df.eval("c = a + b", inplace=True)
+tm.assert_frame_equal(df, expected)
+

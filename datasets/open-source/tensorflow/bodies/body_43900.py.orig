@@ -1,0 +1,6 @@
+s = 0
+for pr in iterable:
+    # TODO(mdan): It would be nice to be able to write s = s * 10 + pr.
+    s = s * 10 + strat.reduce('SUM', pr, axis=0)
+exit(s)
+

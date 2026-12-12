@@ -1,0 +1,2 @@
+dict.__setitem__(self, self.normkey(key), self.normvalue(value))
+

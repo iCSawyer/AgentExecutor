@@ -1,0 +1,2 @@
+file = open('filename.csv', encoding="utf16")
+

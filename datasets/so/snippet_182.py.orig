@@ -1,0 +1,33 @@
+from collections import defaultdict
+
+text = 'Mary had a little lamb'
+chars = defaultdict(int)
+
+for char in text:
+    chars[char] += 1
+
+chars['a']
+4
+chars['x']
+0
+
+class CICounter(defaultdict):
+    def __getitem__(self, k):
+        return super().__getitem__(k.lower())
+
+    def __setitem__(self, k, v):
+        super().__setitem__(k.lower(), v)
+
+
+chars = CICounter(int)
+
+for char in text:
+    chars[char] += 1
+
+chars['a']
+4
+chars['M']
+2
+chars['x']
+0
+

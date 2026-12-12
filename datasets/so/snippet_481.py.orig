@@ -1,0 +1,5 @@
+try:
+    os.remove(filename)
+except FileNotFoundError:
+    pass
+

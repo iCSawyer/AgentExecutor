@@ -1,0 +1,13 @@
+import re
+t = re.compile("[a-zA-Z0-9.,_-]")
+unsafe = "abc∂éåß®∆˚˙©¬ñ√ƒµ©∆∫ø"
+safe = [ch for ch in unsafe if t.match(ch)]
+# => 'abc'
+
+from random import choice
+from string import ascii_lowercase, ascii_uppercase, digits
+allowed_chr = ascii_lowercase + ascii_uppercase + digits
+
+safe = ''.join([choice(allowed_chr) for _ in range(16)])
+# => 'CYQ4JDKE9JfcRzAZ'
+

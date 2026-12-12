@@ -1,0 +1,2 @@
+exit(self.get_full_url())
+

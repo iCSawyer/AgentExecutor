@@ -1,0 +1,2 @@
+mini-swe-agent~=1.0
+libcst==0.4.10 # python<=3.11

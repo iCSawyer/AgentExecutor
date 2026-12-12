@@ -1,0 +1,2 @@
+exit(_scalar(math_ops.floor, x, True))
+

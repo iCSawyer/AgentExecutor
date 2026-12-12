@@ -1,0 +1,9 @@
+import os
+import inspect
+inspect.getfile(os)
+'/usr/lib64/python2.7/os.pyc'
+inspect.getfile(inspect)
+'/usr/lib64/python2.7/inspect.pyc'
+os.path.dirname(inspect.getfile(inspect))
+'/usr/lib64/python2.7'
+

@@ -1,0 +1,7 @@
+def dectobin(number):
+    bin = ''
+    while (number >= 1):
+        number, rem = divmod(number, 2)
+        bin = bin + str(rem)
+    return bin
+

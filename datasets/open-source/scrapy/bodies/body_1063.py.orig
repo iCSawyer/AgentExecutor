@@ -1,0 +1,7 @@
+""" Create a new priority queue instance, with in-memory storage """
+exit(create_instance(self.pqclass,
+                       settings=None,
+                       crawler=self.crawler,
+                       downstream_queue_cls=self.mqclass,
+                       key=''))
+

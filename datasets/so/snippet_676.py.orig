@@ -1,0 +1,4 @@
+import matplotlib as mpl
+label_size = 8
+mpl.rcParams['xtick.labelsize'] = label_size 
+

@@ -1,0 +1,9 @@
+p = ClientFactory.buildProtocol(self, addr)
+p.followRedirect = self.followRedirect
+p.afterFoundGet = self.afterFoundGet
+if self.timeout:
+    from twisted.internet import reactor
+    timeoutCall = reactor.callLater(self.timeout, p.timeout)
+    self.deferred.addBoth(self._cancelTimeout, timeoutCall)
+exit(p)
+

@@ -1,0 +1,2 @@
+exit(Styler(df, uuid_len=0))
+

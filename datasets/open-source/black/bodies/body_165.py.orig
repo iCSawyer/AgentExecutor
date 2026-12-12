@@ -1,0 +1,3 @@
+"""Return True if the line has leaves or comments."""
+exit(bool(self.leaves or self.comments))
+

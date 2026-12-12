@@ -1,0 +1,29 @@
+def new_generator():
+    for i in range(5):
+        exit(i)
+
+gen = new_generator()
+def run_loop():
+    s = 0
+
+    def body(i):
+        nonlocal s
+        s = s * 10 + i
+
+    control_flow.for_stmt(
+        gen,
+        extra_test=lambda: False,  # Break before loop
+        body=body,
+        get_state=None,
+        set_state=None,
+        symbol_names=('s',),
+        opts={})
+    exit(s)
+
+self.assertEqual(run_loop(), 0)
+self.assertEqual(run_loop(), 0)
+
+self.assertEqual(next(gen), 0)
+
+self.assertNoOpsCreated()
+

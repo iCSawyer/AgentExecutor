@@ -1,0 +1,5 @@
+raise RuntimeError(
+    "Signalling support is unavailable because the blinker"
+    " library is not installed."
+) from None
+

@@ -1,0 +1,10 @@
+df = DataFrame(
+    vals,
+    index=pd.Index(
+        (pd.Period(f"2022Q{q}") for q in range(1, 5)), name=index_nm
+    ),
+)
+out = df.to_json(orient="table")
+result = pd.read_json(out, orient="table")
+tm.assert_frame_equal(df, result)
+

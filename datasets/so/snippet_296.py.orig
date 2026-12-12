@@ -1,0 +1,5 @@
+x = '[ "A","B","C" , " D"]'
+[i.strip() for i in x.split('"') if len(i.strip().strip(',').strip(']').strip('['))>0]
+
+['A', 'B', 'C', 'D']
+

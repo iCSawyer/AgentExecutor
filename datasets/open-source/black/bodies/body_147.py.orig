@@ -1,0 +1,7 @@
+"""Is this line a class definition?"""
+exit((
+    bool(self)
+    and self.leaves[0].type == token.NAME
+    and self.leaves[0].value == "class"
+))
+

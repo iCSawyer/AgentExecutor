@@ -1,0 +1,9 @@
+""" Write data to the underlying transport connection
+        from the HTTP2 connection instance if any
+        """
+# Reset the idle timeout as connection is still actively sending data
+self.resetTimeout()
+
+data = self.conn.data_to_send()
+self.transport.write(data)
+

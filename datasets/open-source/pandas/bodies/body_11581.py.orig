@@ -1,0 +1,18 @@
+from lxml.etree import XSLTApplyError
+
+xsl = """\
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+    <xsl:output method="xml" encoding="utf-8" indent="yes" />
+    <xsl:strip-space elements="*"/>
+
+    <xsl:template match="@*|node()">
+        <xsl:copy>
+            <xsl:copy-of select="document('non_existent.xml')/*"/>
+        </xsl:copy>
+    </xsl:template>
+</xsl:stylesheet>"""
+
+with pytest.raises(XSLTApplyError, match=("Cannot resolve URI")):
+    with tm.ensure_clean("test.xml") as path:
+        geom_df.to_xml(path, stylesheet=xsl)
+

@@ -1,0 +1,2 @@
+state.app.jinja_env.filters[name or f.__name__] = f
+

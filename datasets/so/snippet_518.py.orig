@@ -1,0 +1,50 @@
+df.groupby(rows+cols)[vals].agg(aggfuncs).unstack(cols)
+# equivalently,
+df.pivot_table(vals, rows, cols, aggfuncs)
+
+df.set_index(rows+cols)[vals].unstack(cols)
+# equivalently, 
+df.pivot(rows, cols, vals)
+
+df = pd.DataFrame({'A': [1, 1, 1, 2, 2, 2], 'B': [*'xxyyzz'], 
+                   'C': [*'CCDCDD'], 'E': [100, 200, 300, 400, 500, 600]})
+rows, cols, vals = ['A', 'B'], ['C'], 'E'
+
+# using pivot syntax
+df1 = (
+    df.assign(ix=df.groupby(rows+cols).cumcount())
+    .pivot([*rows, 'ix'], cols, vals)
+    .fillna(0, downcast='infer')
+    .droplevel(-1).reset_index().rename_axis(columns=None)
+)
+
+# equivalently, using set_index + unstack syntax
+df1 = (
+    df
+    .set_index([*rows, df.groupby(rows+cols).cumcount(), *cols])[vals]
+    .unstack(fill_value=0)
+    .droplevel(-1).reset_index().rename_axis(columns=None)
+)
+
+df1 = (
+    df.assign(ix=df.groupby(rows+cols).cumcount())
+    .pivot(rows, [*cols, 'ix'])[vals]
+    .fillna(0, downcast='infer')
+)
+df1 = df1.set_axis([f"{c[0]}_{c[1]}" for c in df1], axis=1).reset_index()
+
+# equivalently, using the set_index + unstack syntax
+df1 = (
+    df
+    .set_index([*rows, df.groupby(rows+cols).cumcount(), *cols])[vals]
+    .unstack([-1, *range(-2, -len(cols)-2, -1)], fill_value=0)
+)
+df1 = df1.set_axis([f"{c[0]}_{c[1]}" for c in df1], axis=1).reset_index()
+
+df1 = df.set_index(['A', df.groupby('A').cumcount()])['E'].unstack(fill_value=0).add_prefix('Col').reset_index()
+
+pv_1 = df.pivot_table(index=rows, columns=cols, values=vals, aggfunc=aggfuncs, fill_value=0)
+# internal operation of `pivot_table()`
+gb_1 = df.groupby(rows+cols)[vals].agg(aggfuncs).unstack(cols).fillna(0, downcast="infer")
+pv_1.equals(gb_1) # True
+

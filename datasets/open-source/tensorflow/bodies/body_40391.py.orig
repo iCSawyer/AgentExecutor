@@ -1,0 +1,9 @@
+x = constant_op.constant(1.0)
+y = constant_op.constant(1.0)
+with backprop.GradientTape() as g:
+    g.watch([x, y])
+    z = y * 2
+with self.assertRaisesRegex(
+    ValueError, "Unknown value for unconnected_gradients: 'nonsense'"):
+    g.gradient(z, x, unconnected_gradients='nonsense')
+

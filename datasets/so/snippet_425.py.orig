@@ -1,0 +1,5 @@
+def test_exception():
+    with pytest.raises(Exception) as excinfo:   
+        function_that_raises_exception()   
+    assert str(excinfo.value) == 'some info' 
+

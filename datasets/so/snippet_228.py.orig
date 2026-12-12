@@ -1,0 +1,12 @@
+name = "John"
+
+def display(name):
+    print("John")
+
+first_name = "John"
+
+def display_first_name(first_name):
+    print(first_name)
+
+FIRST_NAME = "John"
+

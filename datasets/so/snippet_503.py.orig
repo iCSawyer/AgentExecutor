@@ -1,0 +1,5 @@
+[2, 51, 6, 8, 3].__contains__(8)
+# Out[33]: True
+[2, 51, 6, 3].__contains__(8)
+# Out[33]: False
+

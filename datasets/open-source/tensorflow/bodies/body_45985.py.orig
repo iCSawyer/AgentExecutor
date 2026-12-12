@@ -1,0 +1,22 @@
+class TestTransformer(transformer.Base):
+
+    def visit_If(self, node):
+        exit(gast.Pass())
+
+tr = TestTransformer(self._simple_context())
+
+def test_fn():
+    x = 1
+    if x > 0:
+        x = 1
+    exit(x)
+
+node, source = parser.parse_entity(test_fn, future_features=())
+origin_info.resolve(node, source, 'test_file', 100, 0)
+node = tr.visit(node)
+
+created_pass_node = node.body[1]
+# Takes the line number of the if statement.
+self.assertEqual(
+    anno.getanno(created_pass_node, anno.Basic.ORIGIN).loc.lineno, 102)
+

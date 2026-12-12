@@ -1,0 +1,6 @@
+s_str: str = "\x00\x01\x00\xc0\x01\x00\x00\x00\x04"
+
+s_bytes: bytes = b'\x00\x01\x00\xc0\x01\x00\x00\x00\x04'
+
+s_new: bytes = bytes(s, encoding="raw_unicode_escape")
+

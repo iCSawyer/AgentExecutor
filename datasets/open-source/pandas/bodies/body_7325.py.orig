@@ -1,0 +1,6 @@
+# GH#30655 behavior matches DatetimeIndex
+
+tdi = TimedeltaIndex(["1 Day", "2 Days", None, "3 Days", "4 Days"])
+result = tdi.delete(2)
+assert result.freq is None
+

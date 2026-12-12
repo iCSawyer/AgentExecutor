@@ -1,0 +1,1024 @@
+[
+ {
+  "id": "black_body_0",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 24.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 180.0
+  }
+ },
+ {
+  "id": "black_body_142",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.875,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 778.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.875,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 1184.0
+  }
+ },
+ {
+  "id": "black_body_165",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 57.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 50.0
+  }
+ },
+ {
+  "id": "black_body_219",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.21739130434782608,
+   "cumulative_coverage": 0.21739130434782608,
+   "elapsed_seconds": 75.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.6086956521739131,
+   "cumulative_coverage": 0.9130434782608695,
+   "elapsed_seconds": 753.0
+  }
+ },
+ {
+  "id": "black_body_303",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 45.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 44.0
+  }
+ },
+ {
+  "id": "black_body_309",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 53.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 164.0
+  }
+ },
+ {
+  "id": "black_body_312",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 28.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 49.0
+  }
+ },
+ {
+  "id": "black_body_48",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 248.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 121.0
+  }
+ },
+ {
+  "id": "black_body_55",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.0,
+   "cumulative_coverage": 0.0,
+   "elapsed_seconds": 42.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.6,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 1352.0
+  }
+ },
+ {
+  "id": "black_body_61",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 36.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 47.0
+  }
+ },
+ {
+  "id": "flask_body_150",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 32.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 47.0
+  }
+ },
+ {
+  "id": "flask_body_172",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 32.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 44.0
+  }
+ },
+ {
+  "id": "flask_body_174",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.9375,
+   "cumulative_coverage": 0.9375,
+   "elapsed_seconds": 357.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.9375,
+   "cumulative_coverage": 0.9375,
+   "elapsed_seconds": 730.0
+  }
+ },
+ {
+  "id": "flask_body_234",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 24.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 31.0
+  }
+ },
+ {
+  "id": "flask_body_275",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.0,
+   "cumulative_coverage": 0.0,
+   "elapsed_seconds": 469.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.0,
+   "cumulative_coverage": 0.0,
+   "elapsed_seconds": 150.0
+  }
+ },
+ {
+  "id": "flask_body_289",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.6190476190476191,
+   "cumulative_coverage": 0.6666666666666666,
+   "elapsed_seconds": 340.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.8571428571428571,
+   "cumulative_coverage": 0.9047619047619048,
+   "elapsed_seconds": 439.0
+  }
+ },
+ {
+  "id": "flask_body_320",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.3333333333333333,
+   "cumulative_coverage": 0.6666666666666666,
+   "elapsed_seconds": 832.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.3333333333333333,
+   "cumulative_coverage": 0.6666666666666666,
+   "elapsed_seconds": 651.0
+  }
+ },
+ {
+  "id": "flask_body_329",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.0,
+   "cumulative_coverage": 0.0,
+   "elapsed_seconds": 893.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.0,
+   "cumulative_coverage": 0.0,
+   "elapsed_seconds": 507.0
+  }
+ },
+ {
+  "id": "flask_body_350",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.8095238095238095,
+   "cumulative_coverage": 0.9047619047619048,
+   "elapsed_seconds": 746.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.8571428571428571,
+   "cumulative_coverage": 0.9047619047619048,
+   "elapsed_seconds": 1026.0
+  }
+ },
+ {
+  "id": "flask_body_74",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 49.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 133.0
+  }
+ },
+ {
+  "id": "pandas_body_15335",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 85.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 91.0
+  }
+ },
+ {
+  "id": "pandas_body_17904",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 69.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 43.0
+  }
+ },
+ {
+  "id": "pandas_body_20138",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 14.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 19.0
+  }
+ },
+ {
+  "id": "pandas_body_21422",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 20.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 24.0
+  }
+ },
+ {
+  "id": "pandas_body_2174",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 34.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 74.0
+  }
+ },
+ {
+  "id": "pandas_body_24471",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 26.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 53.0
+  }
+ },
+ {
+  "id": "pandas_body_541",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 60.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 82.0
+  }
+ },
+ {
+  "id": "pandas_body_7150",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 26.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 93.0
+  }
+ },
+ {
+  "id": "pandas_body_7780",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 44.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 114.0
+  }
+ },
+ {
+  "id": "pandas_body_9989",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 46.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 80.0
+  }
+ },
+ {
+  "id": "scrapy_body_1110",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 33.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 36.0
+  }
+ },
+ {
+  "id": "scrapy_body_1243",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 67.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 113.0
+  }
+ },
+ {
+  "id": "scrapy_body_1333",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 54.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 34.0
+  }
+ },
+ {
+  "id": "scrapy_body_1376",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 78.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 87.0
+  }
+ },
+ {
+  "id": "scrapy_body_1484",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 54.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 42.0
+  }
+ },
+ {
+  "id": "scrapy_body_211",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 21.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 26.0
+  }
+ },
+ {
+  "id": "scrapy_body_606",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.7142857142857143,
+   "cumulative_coverage": 0.8571428571428571,
+   "elapsed_seconds": 680.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.7142857142857143,
+   "cumulative_coverage": 0.8571428571428571,
+   "elapsed_seconds": 484.0
+  }
+ },
+ {
+  "id": "scrapy_body_620",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 19.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 21.0
+  }
+ },
+ {
+  "id": "scrapy_body_738",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 85.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 64.0
+  }
+ },
+ {
+  "id": "scrapy_body_959",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 29.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 30.0
+  }
+ },
+ {
+  "id": "tensorflow_body_13649",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 116.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 42.0
+  }
+ },
+ {
+  "id": "tensorflow_body_17672",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 90.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 48.0
+  }
+ },
+ {
+  "id": "tensorflow_body_21567",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 28.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 51.0
+  }
+ },
+ {
+  "id": "tensorflow_body_24411",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 97.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 156.0
+  }
+ },
+ {
+  "id": "tensorflow_body_27522",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 37.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 55.0
+  }
+ },
+ {
+  "id": "tensorflow_body_2797",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 37.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 25.0
+  }
+ },
+ {
+  "id": "tensorflow_body_33643",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 54.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 46.0
+  }
+ },
+ {
+  "id": "tensorflow_body_44339",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.8666666666666667,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 926.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.6666666666666666,
+   "cumulative_coverage": 0.6666666666666666,
+   "elapsed_seconds": 647.0
+  }
+ },
+ {
+  "id": "tensorflow_body_52786",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 0.42857142857142855,
+   "cumulative_coverage": 0.7142857142857143,
+   "elapsed_seconds": 1347.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.42857142857142855,
+   "cumulative_coverage": 0.5714285714285714,
+   "elapsed_seconds": 262.0
+  }
+ },
+ {
+  "id": "tensorflow_body_6155",
+  "dataset": "open-source",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 121.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 56.0
+  }
+ },
+ {
+  "id": "snippet_126",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 0.75,
+   "cumulative_coverage": 0.9375,
+   "elapsed_seconds": 1566.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.75,
+   "cumulative_coverage": 0.8125,
+   "elapsed_seconds": 846.0
+  }
+ },
+ {
+  "id": "snippet_155",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 17.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 18.0
+  }
+ },
+ {
+  "id": "snippet_166",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 25.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 28.0
+  }
+ },
+ {
+  "id": "snippet_197",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 21.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 22.0
+  }
+ },
+ {
+  "id": "snippet_254",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 13.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 18.0
+  }
+ },
+ {
+  "id": "snippet_305",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 16.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 22.0
+  }
+ },
+ {
+  "id": "snippet_351",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 27.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 31.0
+  }
+ },
+ {
+  "id": "snippet_354",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 26.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 31.0
+  }
+ },
+ {
+  "id": "snippet_36",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 34.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 37.0
+  }
+ },
+ {
+  "id": "snippet_364",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 0.8125,
+   "cumulative_coverage": 0.8125,
+   "elapsed_seconds": 5544.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 242.0
+  }
+ },
+ {
+  "id": "snippet_404",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 0.007692307692307693,
+   "cumulative_coverage": 0.007692307692307693,
+   "elapsed_seconds": 1469.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": null,
+   "cumulative_coverage": null,
+   "elapsed_seconds": 3.0
+  }
+ },
+ {
+  "id": "snippet_421",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 0.0,
+   "cumulative_coverage": 0.0,
+   "elapsed_seconds": 298.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 0.0,
+   "cumulative_coverage": 0.0,
+   "elapsed_seconds": 365.0
+  }
+ },
+ {
+  "id": "snippet_501",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 460.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 174.0
+  }
+ },
+ {
+  "id": "snippet_512",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 20.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 34.0
+  }
+ },
+ {
+  "id": "snippet_538",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 13.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 16.0
+  }
+ },
+ {
+  "id": "snippet_573",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 28.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 22.0
+  }
+ },
+ {
+  "id": "snippet_577",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 17.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 24.0
+  }
+ },
+ {
+  "id": "snippet_615",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 622.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 47.0
+  }
+ },
+ {
+  "id": "snippet_662",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 13.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 22.0
+  }
+ },
+ {
+  "id": "snippet_681",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 27.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 32.0
+  }
+ },
+ {
+  "id": "snippet_714",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 34.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 26.0
+  }
+ },
+ {
+  "id": "snippet_727",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 18.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 179.0
+  }
+ },
+ {
+  "id": "snippet_738",
+  "dataset": "so",
+  "original": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 13.0
+  },
+  "no_preinstallation": {
+   "single_best_coverage": 1.0,
+   "cumulative_coverage": 1.0,
+   "elapsed_seconds": 33.0
+  }
+ }
+]

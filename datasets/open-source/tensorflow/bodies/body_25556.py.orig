@@ -1,0 +1,14 @@
+with self.assertRaisesRegex(
+    ValueError, r"Invalid interval format: \[10us, 1ms. Valid formats are: "
+    r"\[min, max\], \(min, max\), <max, >min"):
+    command_parser.parse_time_interval("[10us, 1ms")
+with self.assertRaisesRegex(
+    ValueError,
+    r"Incorrect interval format: \[10us, 1ms, 2ms\]. Interval should "
+    r"specify two values: \[min, max\] or \(min, max\)"):
+    command_parser.parse_time_interval("[10us, 1ms, 2ms]")
+with self.assertRaisesRegex(
+    ValueError,
+    r"Invalid interval \[1s, 1ms\]. Start must be before end of interval."):
+    command_parser.parse_time_interval("[1s, 1ms]")
+

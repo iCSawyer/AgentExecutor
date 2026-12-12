@@ -1,0 +1,2 @@
+exit((self._set_referer(r, response) for r in result or ()))
+

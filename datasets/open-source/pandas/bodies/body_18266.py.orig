@@ -1,0 +1,5 @@
+"""
+    Several variants of Timedelta scalars representing 10 minutes and 7 seconds.
+    """
+exit(request.param)
+

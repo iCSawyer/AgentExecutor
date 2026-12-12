@@ -1,0 +1,440 @@
+[
+ {
+  "id": "snippet_126",
+  "dataset": "so",
+  "single_best_coverage": 0.6875,
+  "cumulative_coverage": 0.6875
+ },
+ {
+  "id": "snippet_155",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_166",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_197",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_254",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_305",
+  "dataset": "so",
+  "single_best_coverage": 0.8333333333333334,
+  "cumulative_coverage": 0.8333333333333334
+ },
+ {
+  "id": "snippet_351",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_354",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_36",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_364",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_404",
+  "dataset": "so",
+  "single_best_coverage": 0.0,
+  "cumulative_coverage": 0.0
+ },
+ {
+  "id": "snippet_421",
+  "dataset": "so",
+  "single_best_coverage": 0.0,
+  "cumulative_coverage": 0.0
+ },
+ {
+  "id": "snippet_501",
+  "dataset": "so",
+  "single_best_coverage": 0.5,
+  "cumulative_coverage": 0.5
+ },
+ {
+  "id": "snippet_512",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_538",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_573",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_577",
+  "dataset": "so",
+  "single_best_coverage": 0.2,
+  "cumulative_coverage": 0.2
+ },
+ {
+  "id": "snippet_615",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_662",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_681",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_714",
+  "dataset": "so",
+  "single_best_coverage": 0.2,
+  "cumulative_coverage": 0.2
+ },
+ {
+  "id": "snippet_727",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "snippet_738",
+  "dataset": "so",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "black_body_0",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "black_body_142",
+  "dataset": "open-source",
+  "single_best_coverage": 0.375,
+  "cumulative_coverage": 0.375
+ },
+ {
+  "id": "black_body_165",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "black_body_219",
+  "dataset": "open-source",
+  "single_best_coverage": 0.13043478260869565,
+  "cumulative_coverage": 0.13043478260869565
+ },
+ {
+  "id": "black_body_303",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "black_body_309",
+  "dataset": "open-source",
+  "single_best_coverage": 0.3333333333333333,
+  "cumulative_coverage": 0.3333333333333333
+ },
+ {
+  "id": "black_body_312",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "black_body_48",
+  "dataset": "open-source",
+  "single_best_coverage": 0.125,
+  "cumulative_coverage": 0.125
+ },
+ {
+  "id": "black_body_55",
+  "dataset": "open-source",
+  "single_best_coverage": 0.4,
+  "cumulative_coverage": 0.4
+ },
+ {
+  "id": "black_body_61",
+  "dataset": "open-source",
+  "single_best_coverage": 0.0,
+  "cumulative_coverage": 0.0
+ },
+ {
+  "id": "flask_body_150",
+  "dataset": "open-source",
+  "single_best_coverage": 0.3,
+  "cumulative_coverage": 0.3
+ },
+ {
+  "id": "flask_body_172",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "flask_body_174",
+  "dataset": "open-source",
+  "single_best_coverage": 0.0625,
+  "cumulative_coverage": 0.0625
+ },
+ {
+  "id": "flask_body_234",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "flask_body_275",
+  "dataset": "open-source",
+  "single_best_coverage": 0.0,
+  "cumulative_coverage": 0.0
+ },
+ {
+  "id": "flask_body_289",
+  "dataset": "open-source",
+  "single_best_coverage": 0.38095238095238093,
+  "cumulative_coverage": 0.38095238095238093
+ },
+ {
+  "id": "flask_body_320",
+  "dataset": "open-source",
+  "single_best_coverage": 0.3333333333333333,
+  "cumulative_coverage": 0.3333333333333333
+ },
+ {
+  "id": "flask_body_329",
+  "dataset": "open-source",
+  "single_best_coverage": 0.0,
+  "cumulative_coverage": 0.0
+ },
+ {
+  "id": "flask_body_350",
+  "dataset": "open-source",
+  "single_best_coverage": 0.5714285714285714,
+  "cumulative_coverage": 0.5714285714285714
+ },
+ {
+  "id": "flask_body_74",
+  "dataset": "open-source",
+  "single_best_coverage": 0.0,
+  "cumulative_coverage": 0.0
+ },
+ {
+  "id": "pandas_body_15335",
+  "dataset": "open-source",
+  "single_best_coverage": 0.42857142857142855,
+  "cumulative_coverage": 0.42857142857142855
+ },
+ {
+  "id": "pandas_body_17904",
+  "dataset": "open-source",
+  "single_best_coverage": 0.0,
+  "cumulative_coverage": 0.0
+ },
+ {
+  "id": "pandas_body_20138",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "pandas_body_21422",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "pandas_body_2174",
+  "dataset": "open-source",
+  "single_best_coverage": 0.6666666666666666,
+  "cumulative_coverage": 0.6666666666666666
+ },
+ {
+  "id": "pandas_body_24471",
+  "dataset": "open-source",
+  "single_best_coverage": 0.4,
+  "cumulative_coverage": 0.4
+ },
+ {
+  "id": "pandas_body_541",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "pandas_body_7150",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "pandas_body_7780",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "pandas_body_9989",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "scrapy_body_1110",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "scrapy_body_1243",
+  "dataset": "open-source",
+  "single_best_coverage": 0.0,
+  "cumulative_coverage": 0.0
+ },
+ {
+  "id": "scrapy_body_1333",
+  "dataset": "open-source",
+  "single_best_coverage": 0.5,
+  "cumulative_coverage": 0.5
+ },
+ {
+  "id": "scrapy_body_1376",
+  "dataset": "open-source",
+  "single_best_coverage": 0.375,
+  "cumulative_coverage": 0.375
+ },
+ {
+  "id": "scrapy_body_1484",
+  "dataset": "open-source",
+  "single_best_coverage": 0.2,
+  "cumulative_coverage": 0.2
+ },
+ {
+  "id": "scrapy_body_211",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "scrapy_body_606",
+  "dataset": "open-source",
+  "single_best_coverage": 0.2857142857142857,
+  "cumulative_coverage": 0.2857142857142857
+ },
+ {
+  "id": "scrapy_body_620",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "scrapy_body_738",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "scrapy_body_959",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "tensorflow_body_13649",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "tensorflow_body_17672",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "tensorflow_body_21567",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "tensorflow_body_24411",
+  "dataset": "open-source",
+  "single_best_coverage": 0.4,
+  "cumulative_coverage": 0.4
+ },
+ {
+  "id": "tensorflow_body_27522",
+  "dataset": "open-source",
+  "single_best_coverage": 0.0,
+  "cumulative_coverage": 0.0
+ },
+ {
+  "id": "tensorflow_body_2797",
+  "dataset": "open-source",
+  "single_best_coverage": 1.0,
+  "cumulative_coverage": 1.0
+ },
+ {
+  "id": "tensorflow_body_33643",
+  "dataset": "open-source",
+  "single_best_coverage": 0.5833333333333334,
+  "cumulative_coverage": 0.5833333333333334
+ },
+ {
+  "id": "tensorflow_body_44339",
+  "dataset": "open-source",
+  "single_best_coverage": 0.2,
+  "cumulative_coverage": 0.2
+ },
+ {
+  "id": "tensorflow_body_52786",
+  "dataset": "open-source",
+  "single_best_coverage": 0.14285714285714285,
+  "cumulative_coverage": 0.14285714285714285
+ },
+ {
+  "id": "tensorflow_body_6155",
+  "dataset": "open-source",
+  "single_best_coverage": 0.2,
+  "cumulative_coverage": 0.2
+ }
+]

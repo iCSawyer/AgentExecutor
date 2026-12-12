@@ -1,0 +1,10 @@
+sp_input = tf.SparseTensor(
+    indices=tf.constant([[0, 1]], dtype=tf.int64),
+    values=tf.constant([2], dtype=tf.int64),
+    dense_shape=[1, 2])
+
+with self.cached_session():
+    serialized_sp = tf.serialize_many_sparse(
+        sp_input, 'serialize_name', tf.string)
+    self.assertEqual((1, 3), serialized_sp.shape)
+

@@ -1,0 +1,8 @@
+# WRONG! will result in TypeError: getPumps() missing 1 required positional argument: 'self'
+p = Pump
+p.getPumps()
+
+# CORRECT!
+p = Pump()
+p.getPumps()
+

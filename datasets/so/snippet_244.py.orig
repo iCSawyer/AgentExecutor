@@ -1,0 +1,11 @@
+import sys
+x = 2
+sys.getsizeof(x)
+24
+sys.getsizeof(sys.getsizeof)
+32
+sys.getsizeof('this')
+38
+sys.getsizeof('this also')
+48
+

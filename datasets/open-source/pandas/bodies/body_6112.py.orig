@@ -1,0 +1,25 @@
+arr2d = data.reshape(1, -1)
+
+result = arr2d[0]
+self.assert_extension_array_equal(result, data)
+
+with pytest.raises(IndexError):
+    arr2d[1]
+
+with pytest.raises(IndexError):
+    arr2d[-2]
+
+result = arr2d[:]
+self.assert_extension_array_equal(result, arr2d)
+
+result = arr2d[:, :]
+self.assert_extension_array_equal(result, arr2d)
+
+result = arr2d[:, 0]
+expected = data[[0]]
+self.assert_extension_array_equal(result, expected)
+
+# dimension-expanding getitem on 1D
+result = data[:, np.newaxis]
+self.assert_extension_array_equal(result, arr2d.T)
+

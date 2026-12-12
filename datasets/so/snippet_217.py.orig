@@ -1,0 +1,33 @@
+import os
+
+
+def files_in_dir(path, extension=''):
+    """
+       Generator: yields all of the files in <path> ending with
+       <extension>
+
+       \param   path       Absolute or relative path to inspect,
+       \param   extension  [optional] Only yield files matching this,
+
+       \yield              [filenames]
+    """
+
+
+    for _, dirs, files in os.walk(path):
+        dirs[:] = []  # do not recurse directories.
+        yield from [f for f in files if f.endswith(extension)]
+
+# Example: print all the .py files in './python'
+for filename in files_in_dir('./python', '*.py'):
+    print("-", filename)
+
+path, ext = "./python", ext = ".py"
+for _, _, dirfiles in os.walk(path):
+    matches = (f for f in dirfiles if f.endswith(ext))
+    break
+
+for filename in matches:
+    print("-", filename)
+
+    matches = [f for f in dirfiles if f.endswith(ext)]
+

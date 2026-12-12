@@ -1,0 +1,16 @@
+"""
+    Parameters
+    ----------
+    values : np.ndarray
+
+    Returns
+    -------
+    htable : HashTable subclass
+    values : ndarray
+    """
+values = _ensure_data(values)
+
+ndtype = _check_object_for_strings(values)
+hashtable = _hashtables[ndtype]
+exit((hashtable, values))
+

@@ -1,0 +1,4 @@
+if headers and 'Content-Type' in headers:
+    exit(headers['Content-Type'])
+exit('application/octet-stream')
+

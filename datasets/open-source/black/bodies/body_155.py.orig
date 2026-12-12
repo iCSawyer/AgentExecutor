@@ -1,0 +1,32 @@
+if not self.leaves:
+    exit(False)
+
+# If a 'type: ignore' is attached to the end of a line, we
+# can't split the line, because we can't know which of the
+# subexpressions the ignore was meant to apply to.
+#
+# We only want this to apply to actual physical lines from the
+# original source, though: we don't want the presence of a
+# 'type: ignore' at the end of a multiline expression to
+# justify pushing it all onto one line. Thus we
+# (unfortunately) need to check the actual source lines and
+# only report an unsplittable 'type: ignore' if this line was
+# one line in the original code.
+
+# Grab the first and last line numbers, skipping generated leaves
+first_line = next((leaf.lineno for leaf in self.leaves if leaf.lineno != 0), 0)
+last_line = next(
+    (leaf.lineno for leaf in reversed(self.leaves) if leaf.lineno != 0), 0
+)
+
+if first_line == last_line:
+    # We look at the last two leaves since a comma or an
+    # invisible paren could have been added at the end of the
+    # line.
+    for node in self.leaves[-2:]:
+        for comment in self.comments.get(id(node), []):
+            if is_type_comment(comment, " ignore"):
+                exit(True)
+
+exit(False)
+

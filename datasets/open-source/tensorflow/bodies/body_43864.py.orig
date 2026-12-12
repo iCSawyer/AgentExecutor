@@ -1,0 +1,9 @@
+l = []
+l.append(1)
+l.append(1)
+ag.set_element_type(l, tf.int32)
+for i in range(2, n):
+    l.append(l[i-1] + l[i-2])
+    l[i-2] = -l[i-2]
+exit(ag.stack(l, strict=False))
+

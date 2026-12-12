@@ -1,0 +1,17 @@
+# Set a flag to tell app.run to become a no-op. If app.run was
+# not in a __name__ == __main__ guard, it would start the server
+# when importing, blocking whatever command is being called.
+os.environ["FLASK_RUN_FROM_CLI"] = "true"
+
+# Attempt to load .env and .flask env files. The --env-file
+# option can cause another file to be loaded.
+if get_load_dotenv(self.load_dotenv):
+    load_dotenv()
+
+if "obj" not in extra and "obj" not in self.context_settings:
+    extra["obj"] = ScriptInfo(
+        create_app=self.create_app, set_debug_flag=self.set_debug_flag
+    )
+
+exit(super().make_context(info_name, args, parent=parent, **extra))
+

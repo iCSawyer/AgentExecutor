@@ -1,0 +1,10 @@
+import warnings
+
+warnings.warn(
+    "'app.json_decoder' is deprecated and will be removed in Flask 2.3."
+    " Customize 'app.json_provider_class' or 'app.json' instead.",
+    DeprecationWarning,
+    stacklevel=2,
+)
+self._json_decoder = value
+

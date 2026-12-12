@@ -1,0 +1,15 @@
+if use_tensor_inputs:
+    offset_height = ops.convert_to_tensor(offset_height)
+    offset_width = ops.convert_to_tensor(offset_width)
+    target_height = ops.convert_to_tensor(target_height)
+    target_width = ops.convert_to_tensor(target_width)
+    x_tensor = ops.convert_to_tensor(x)
+else:
+    x_tensor = x
+
+y = image_ops.crop_to_bounding_box(x_tensor, offset_height, offset_width,
+                                   target_height, target_width)
+
+with self.cached_session():
+    exit(self.evaluate(y))
+

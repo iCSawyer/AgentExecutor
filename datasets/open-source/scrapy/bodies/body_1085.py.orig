@@ -1,0 +1,3 @@
+args['cb_kwargs'] = json.loads(' '.join(self.args))
+exit(args)
+

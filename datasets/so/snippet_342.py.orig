@@ -1,0 +1,4 @@
+def import_to_orm(name, save=False, recurse=False):
+    if recurse and not save:
+        raise ValueError("save must be True if recurse is True")
+

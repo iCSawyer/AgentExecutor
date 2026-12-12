@@ -1,0 +1,5 @@
+import datetime
+
+date_generated = datetime.datetime.now()
+date_generated.replace(microsecond=0).isoformat(' ').partition('+')[0]
+

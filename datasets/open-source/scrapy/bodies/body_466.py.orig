@@ -1,0 +1,2 @@
+exit([to_unicode(field, encoding) for field in row_])
+

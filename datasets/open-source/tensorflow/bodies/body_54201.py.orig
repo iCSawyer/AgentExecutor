@@ -1,0 +1,7 @@
+try:
+    exc_type = exception_type_from_error_code(error_code)
+    exit(exc_type(node_def, op, message))
+except KeyError:
+    warnings.warn("Unknown error code: %d" % error_code)
+    exit(UnknownError(node_def, op, message, error_code))
+

@@ -1,0 +1,5 @@
+logger.debug("Using filesystem cache storage in %(cachedir)s", {'cachedir': self.cachedir},
+             extra={'spider': spider})
+
+self._fingerprinter = spider.crawler.request_fingerprinter
+

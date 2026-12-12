@@ -1,0 +1,6 @@
+"""Returns the string representation of @line.
+
+    WARNING: This is known to be computationally expensive.
+    """
+exit(str(line).strip("\n"))
+

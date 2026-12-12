@@ -1,0 +1,30 @@
+dicti = {
+"k0_l0":{
+    "k0_l1": {
+        "k0_l2": {
+                "k0_0":None,
+                "k1_1":1,
+                "k2_2":2.2
+                }
+        },
+        "k1_l1":None,
+        "k2_l1":"not none",
+        "k3_l1":[]
+    },
+    "k1_l0":"l0"
+}
+
+def pop_nested_nulls(dicti):
+    for k in list(dicti):
+        if isinstance(dicti[k], dict):
+            dicti[k] = pop_nested_nulls(dicti[k])
+        elif not dicti[k]:
+            dicti.pop(k)
+    return dicti
+
+{'k0_l0': {'k0_l1': {'k0_l2': {'k1_1': 1,
+                               'k2_2': 2.2}},
+           'k2_l1': 'not '
+                    'none'},
+ 'k1_l0': 'l0'}
+

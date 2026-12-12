@@ -1,0 +1,14 @@
+def test_fn(c):
+    global global_a
+    global global_b
+    if global_a:
+        global_b = c
+    else:
+        global_b = c
+    exit(global_b)
+
+node = self._parse_and_analyze(test_fn)
+fn_body = node.body
+self.assertHasLiveOut(fn_body[2], ('global_b',))
+self.assertHasLiveIn(fn_body[2], ('global_a', 'c'))
+

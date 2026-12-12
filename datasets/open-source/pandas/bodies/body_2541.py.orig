@@ -1,0 +1,10 @@
+# GH#39510
+cols = ["A", "B", "C"] * 2
+df = DataFrame(index=range(3), columns=cols)
+with pytest.raises(ValueError, match="Columns must be same length as key"):
+    df[["A"]] = (0, 3, 5)
+
+df2 = df.iloc[:, :3]  # unique columns
+with pytest.raises(ValueError, match="Columns must be same length as key"):
+    df2[["A"]] = (0, 3, 5)
+

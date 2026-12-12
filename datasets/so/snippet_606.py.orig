@@ -1,0 +1,9 @@
+from datetime import date,timedelta
+delta = timedelta(days=1)
+start = date(2020,1,1)
+end=date(2020,9,1)
+loop_date = start
+while loop_date<=end:
+    print(loop_date)
+    loop_date+=delta
+

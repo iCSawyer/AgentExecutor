@@ -1,0 +1,8 @@
+if not startprios:
+    exit()
+
+for priority in startprios:
+    self.queues[priority] = self.qfactory(priority)
+
+self.curprio = min(startprios)
+

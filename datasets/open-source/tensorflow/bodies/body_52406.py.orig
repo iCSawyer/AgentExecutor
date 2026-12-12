@@ -1,0 +1,13 @@
+with self.assertRaisesRegex(TypeError, 'shape dimensions must be integer'):
+    fc.numeric_column(
+        'aaa', shape=[
+            1.0,
+        ])
+
+with self.assertRaisesRegex(ValueError,
+                            'shape dimensions must be greater than 0'):
+    fc.numeric_column(
+        'aaa', shape=[
+            0,
+        ])
+

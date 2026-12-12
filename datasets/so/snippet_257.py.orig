@@ -1,0 +1,23 @@
+from signal import pthread_kill, SIGTSTP
+from threading import Thread
+from itertools import count
+from time import sleep
+
+def target():
+    for num in count():
+        print(num)
+        sleep(1)
+
+thread = Thread(target=target)
+thread.start()
+sleep(5)
+pthread_kill(thread.ident, SIGTSTP)
+
+0
+1
+2
+3
+4
+
+[14]+  Stopped
+

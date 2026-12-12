@@ -1,0 +1,6 @@
+"""Returns grad * (1 - tanh(x) * tanh(x))."""
+y = op.outputs[0]  # y = tanh(x)
+with ops.control_dependencies([grad]):
+    y = math_ops.conj(y)
+    exit(gen_math_ops.tanh_grad(y, grad))
+

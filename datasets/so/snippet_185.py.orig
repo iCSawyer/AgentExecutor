@@ -1,0 +1,14 @@
+import os
+
+my_fullpath = r"D:\MY_FOLDER\TEST\20201108\20201108_073751.DNG"
+os.path.basename(my_fullpath.replace('\\',os.sep))
+
+my_fullpath = r"/MY_FOLDER/TEST/20201108/20201108_073751.DNG"
+os.path.basename(my_fullpath.replace('\\',os.sep))
+
+my_fullpath = r"/MY_FOLDER/TEST/20201108/"
+os.path.basename(my_fullpath.replace('\\',os.sep))
+
+my_fullpath = r"/MY_FOLDER/TEST/20201108"
+os.path.basename(my_fullpath.replace('\\',os.sep))
+

@@ -1,0 +1,5 @@
+filehandle = open("text.txt", "w")
+filebuffer = ["hi","welcome","yes yes welcome"]
+filehandle.writelines(filebuffer)
+filehandle.close()
+

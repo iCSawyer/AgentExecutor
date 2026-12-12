@@ -1,0 +1,3 @@
+value = 5.34343
+rounded_value = round(value, 2) # 5.34
+

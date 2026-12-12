@@ -1,0 +1,4 @@
+df = df/df.max().astype(np.float64)
+
+df = df/df.loc[df.abs().idxmax()].astype(np.float64)
+

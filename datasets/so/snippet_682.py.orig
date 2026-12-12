@@ -1,0 +1,3 @@
+soup = BeautifulSoup(html_doc, 'html.parser').encode("utf-8")
+print(soup)
+

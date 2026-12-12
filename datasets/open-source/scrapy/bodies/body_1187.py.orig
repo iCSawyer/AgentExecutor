@@ -1,0 +1,7 @@
+exit((
+    self._encoding
+    or self._bom_encoding()
+    or self._headers_encoding()
+    or self._body_declared_encoding()
+))
+

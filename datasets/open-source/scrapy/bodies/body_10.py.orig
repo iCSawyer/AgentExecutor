@@ -1,0 +1,4 @@
+if st is None:
+    exit('xml' if isinstance(response, XmlResponse) else 'html')
+exit(st)
+

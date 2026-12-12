@@ -1,0 +1,3 @@
+if self.verbose:
+    out(f"{path} ignored: {message}", bold=False)
+

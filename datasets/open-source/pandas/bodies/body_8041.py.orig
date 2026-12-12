@@ -1,0 +1,4 @@
+index = Index(vals, name=dtype)
+result = index._simple_new(index.values, dtype)
+tm.assert_index_equal(result, index)
+

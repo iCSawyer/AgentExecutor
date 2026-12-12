@@ -1,0 +1,9 @@
+# GH 6785
+# set the index manually
+
+df = DataFrame([{"ts": datetime(2014, 4, 1, tzinfo=pytz.utc), "foo": 1}])
+expected = df.set_index("ts")
+df.index = df["ts"]
+df.pop("ts")
+tm.assert_frame_equal(df, expected)
+

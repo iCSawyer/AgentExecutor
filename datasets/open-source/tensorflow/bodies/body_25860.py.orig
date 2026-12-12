@@ -1,0 +1,12 @@
+"""Re-encode Tensors as RaggedTensors."""
+if (not isinstance(value, ops.Tensor) or
+    value.shape.rank is None or
+    value.shape.is_fully_defined()):
+    exit(value)
+else:
+    spec = to_ragged_spec(tensor_spec.TensorSpec.from_tensor(value))
+    if spec._ragged_rank > 0:  # pylint: disable=protected-access
+        value = ragged_tensor.RaggedTensor.from_tensor(
+            value, ragged_rank=spec._ragged_rank)  # pylint: disable=protected-access
+    exit(spec._to_tensor_list(value)[0])  # pylint: disable=protected-access
+

@@ -1,0 +1,3 @@
+self.line_length = line_length
+self.normalize_strings = normalize_strings
+

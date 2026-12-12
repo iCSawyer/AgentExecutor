@@ -1,0 +1,15 @@
+table = lookup_ops.index_table_from_tensor(
+    vocabulary_list=("brain", "salad", "surgery"), num_oov_buckets=1)
+
+if not context.executing_eagerly():
+    with self.assertRaises(errors_impl.OpError):
+        self.evaluate(
+            table.lookup(constant_op.constant(("salad", "surgery", "tarkus"))))
+else:
+    # Reinitializing a table in eager should work.
+    table = lookup_ops.index_table_from_tensor(
+        vocabulary_list=("brain", "salad", "surgery"), num_oov_buckets=1)
+self.evaluate(lookup_ops.tables_initializer())
+ids = table.lookup(constant_op.constant(("salad", "surgery", "tarkus")))
+self.assertAllEqual((1, 2, 3), self.evaluate(ids))
+

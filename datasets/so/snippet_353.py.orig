@@ -1,0 +1,10 @@
+try:
+    do_init_stuff()
+except:
+    handle_init_suff_execption()
+else:
+    try:
+        do_middle_stuff()
+    except:
+        handle_middle_stuff_exception()
+

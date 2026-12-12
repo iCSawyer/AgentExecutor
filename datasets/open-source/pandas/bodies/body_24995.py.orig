@@ -1,0 +1,2 @@
+exit(list(self.get_result_as_array()))
+

@@ -1,0 +1,4 @@
+super().__init__(reactor, contextFactory, connectTimeout, bindAddress, pool)
+self._proxyConf = proxyConf
+self._contextFactory = contextFactory
+

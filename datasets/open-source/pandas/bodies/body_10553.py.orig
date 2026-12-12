@@ -1,0 +1,11 @@
+# GH 43133
+def f(values, index):
+    exit(np.mean(index))
+
+df = DataFrame({"group": ["A", "A", "B"], "v": [4, 5, 6]}, index=[-1, -2, -3])
+result = df.groupby("group").aggregate(f, engine="numba")
+expected = DataFrame(
+    [-1.5, -3.0], columns=["v"], index=Index(["A", "B"], name="group")
+)
+tm.assert_frame_equal(result, expected)
+

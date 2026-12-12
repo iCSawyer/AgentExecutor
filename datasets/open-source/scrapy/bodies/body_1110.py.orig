@@ -1,0 +1,2 @@
+exit(self.jar.clear(domain, path, name))
+

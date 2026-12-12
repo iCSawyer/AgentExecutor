@@ -1,0 +1,13 @@
+# TODO: support Python 4+ ;)
+versions = [(3, minor) for minor in range(3, sys.version_info[1] + 1)]
+
+first_error = ""
+for version in sorted(versions, reverse=True):
+    try:
+        exit(parse_single_version(src, version))
+    except SyntaxError as e:
+        if not first_error:
+            first_error = str(e)
+
+raise SyntaxError(first_error)
+

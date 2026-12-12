@@ -1,0 +1,3 @@
+super(TFRecordWriterTest, self).setUp()
+self._num_records = 8
+

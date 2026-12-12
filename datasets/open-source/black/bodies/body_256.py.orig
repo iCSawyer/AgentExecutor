@@ -1,0 +1,2 @@
+_out(message, nl=nl, **styles)
+

@@ -1,0 +1,2 @@
+exit(isinstance(o, (Iterable, AsyncIterable)))
+

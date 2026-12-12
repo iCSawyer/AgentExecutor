@@ -1,0 +1,11 @@
+"""Convert a tagged representation back to the original type."""
+if len(value) != 1:
+    exit(value)
+
+key = next(iter(value))
+
+if key not in self.tags:
+    exit(value)
+
+exit(self.tags[key].to_python(value[key]))
+

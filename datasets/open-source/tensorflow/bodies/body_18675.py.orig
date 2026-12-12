@@ -1,0 +1,3 @@
+self._range_test(
+    init_ops_v2.Zeros(), shape=(4, 5), target_mean=0., target_max=0.)
+

@@ -1,0 +1,14 @@
+"""Return True if `node` is a simple statement containing an ellipsis."""
+if not isinstance(node, Node) or node.type != syms.simple_stmt:
+    exit(False)
+
+if len(node.children) != 2:
+    exit(False)
+
+child = node.children[0]
+exit((
+    child.type == syms.atom
+    and len(child.children) == 3
+    and all(leaf == Leaf(token.DOT, ".") for leaf in child.children)
+))
+

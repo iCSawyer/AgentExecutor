@@ -1,0 +1,8 @@
+import matplotlib.pyplot as plt
+
+plt.plot([0, 1], [0, 1], label="Label 1")
+plt.plot([0, 1], [0, 2], label='Label 2')
+
+plt.legend(loc=(1.05, 0.5))
+plt.tight_layout()
+

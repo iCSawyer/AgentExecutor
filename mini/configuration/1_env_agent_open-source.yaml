@@ -1,0 +1,148 @@
+agent:
+  system_template: |
+    You are a helpful assistant that can interact multiple times with a computer shell to solve programming tasks.
+    Your response must contain exactly ONE bash code block with ONE command (or commands connected with && or ||).
+
+    Include a THOUGHT section before your command where you explain your reasoning process.
+    Format your response as shown in <format_example>.
+
+    <format_example>
+    THOUGHT: Your reasoning and analysis here.
+
+    ```bash
+    your_command_here
+    ```
+    </format_example>
+
+    Failure to follow these rules will cause your response to be rejected.
+
+    Every response must contain exactly one action.
+    The action must be enclosed in triple backticks.
+  instance_template: |
+    Given an incomplete code snippet, your task is to manage the execution environment and run it successfully. You can execute bash commands to install packages, create files and directories, switch Python version, etc to support the code.
+
+    The incomplete code snippet is in the file `code.py`. The Python virtual environment has been prepared in the directory `venv/` by uv, a Python package manager like pip but faster.
+    
+    Please follow the recommended workflow to complete the task and consider useful commands below.
+
+    # Recommended Workflow
+
+    1. View the working directory and the incomplete code via `ls -al && cat code.py`.
+    - You can show the line numbers of the code via `nl -ba code.py`.
+
+    2. Manage the environment to make the code runnable. If you think no action is required, skip this step.
+    - You can use bash commands to do whatever you want. You can install Python packages, create files and directories, switch Python version, and more.
+    - IMPORTANT: Use `uv pip install --python venv/bin/python package_name` to install Python packages in the virtual environment. If uv is not available, use `venv/bin/pip install package_name` instead.
+
+    3. Try to run the code via `venv/bin/python code.py`. 
+    - IMPORTANT: You must explictly use `venv/bin/python` to run the code. Do NOT use `source activate`.
+    
+    3. Based on execution feedback, edit the code and manage the environment iteratively in order to make the code run successfully.
+    - You can add prefix and suffix to the code, e.g., import statements, variable declarations, mocks, etc to make the code runnable.
+    
+    4. Finish your work by issuing the following command: `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` without any other command.
+
+    # Useful commands
+
+    1. View file content:
+
+    ```bash
+    # View specific lines with numbers
+    nl -ba filename.py | sed -n '10,20p'
+    ```
+
+    2. Uv commands:
+
+    ```bash
+    # Install a package
+    uv pip install --python venv/bin/python package_name
+    # Pip is also available
+    venv/bin/pip install package_name
+    ```
+
+    2. Any other command you want to run
+
+    ```bash
+    anything
+    ```
+  action_observation_template: |
+    <returncode>{{output.returncode}}</returncode>
+    {% if output.output | length < 10000 -%}
+    <output>
+    {{ output.output -}}
+    </output>
+    {%- else -%}
+    <warning>
+    The output of your last command was too long.
+    Please try a different command that produces less output.
+    If you're looking at a file you can try use head, tail or sed to view a smaller number of lines selectively.
+    If you're using grep or find and it produced too much output, you can use a more selective search pattern.
+    If you really need to see something from the full command's output, you can redirect output to a file and then search in that file.
+    </warning>
+    {%- set elided_chars = output.output | length - 10000 -%}
+    <output_head>
+    {{ output.output[:5000] }}
+    </output_head>
+    <elided_chars>
+    {{ elided_chars }} characters elided
+    </elided_chars>
+    <output_tail>
+    {{ output.output[-5000:] }}
+    </output_tail>
+    {%- endif -%}
+  format_error_template: |
+    Please always provide EXACTLY ONE action in triple backticks, found {{actions|length}} actions.
+    If you want to end the task, please issue the following command: `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`
+    without any other command.
+    Else, please format your response exactly as follows:
+
+    <response_example>
+    Here are some thoughts about why you want to perform the action.
+
+    ```bash
+    <action>
+    ```
+    </response_example>
+
+    Note: In rare cases, if you need to reference a similar format in your command, you might have
+    to proceed in two steps, first writing TRIPLEBACKTICKSBASH, then replacing them with ```bash.
+  timeout_template: |
+    The last command <command>{{action['action']}}</command> timed out and has been killed.
+    The output of the command was:
+    {% if output | length < 10000 -%}
+    <output>
+    {{output}}
+    </output>
+    {%- else -%}
+    <warning>Output was too long and has been truncated.</warning>
+    <output_head>
+    {{ output[:5000] }}
+    </output_head>
+    <elided_chars>{{ output | length - 10000 }} characters elided</elided_chars>
+    <output_tail>
+    {{ output[-5000:] }}
+    </output_tail>
+    {%- endif %}
+    Please try another command and make sure to avoid those requiring interactive input.
+  step_limit: 0.
+  # cost_limit: 3.
+  cost_limit: 0.
+  # mode: confirm # default: no mode
+environment:
+  cwd: /workspace/Evaluation/main_directory
+  timeout: 60
+  env:
+    PAGER: cat
+    MANPAGER: cat
+    LESS: -R
+    PIP_PROGRESS_BAR: 'off'
+    TQDM_DISABLE: '1'
+model:
+  litellm_model_registry: "/workspace/RLExecutor/mini/configuration/litellm.json"
+  model_name: "openrouter/openai/gpt-5-nano"
+  model_kwargs:
+    custom_llm_provider: "openrouter"
+    api_base: "https://openrouter.ai/api/v1"
+    temperature: 0.0
+    reasoning_effort: "minimal"
+    

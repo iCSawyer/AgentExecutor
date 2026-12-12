@@ -1,0 +1,4 @@
+if not self.current_line.bracket_tracker.any_open_brackets():
+    exit(self.line())
+exit(self.visit_default(leaf))
+

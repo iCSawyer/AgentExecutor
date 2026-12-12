@@ -1,0 +1,14 @@
+# NOTE: TruncatedNormal on GPU is not supported.
+if not test.is_gpu_available():
+    for dt in get_float_types():
+        sampler = self._Sampler(1000, 0.0, 1.0, dt, use_gpu=False)
+        x = sampler()
+        y = sampler()
+        # Number of different samples.
+        count = (x == y).sum()
+        if count >= 10:
+            print("x = ", x)
+            print("y = ", y)
+            print("count = ", count)
+        self.assertTrue(count < 10)
+

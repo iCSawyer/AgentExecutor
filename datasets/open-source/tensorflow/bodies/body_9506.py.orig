@@ -1,0 +1,21 @@
+a = array_ops.placeholder(dtypes.float32, shape=[])
+b = array_ops.placeholder(dtypes.float32, shape=[])
+c = array_ops.placeholder(dtypes.float32, shape=[])
+r1 = math_ops.add(a, b)
+r2 = math_ops.multiply(r1, c)
+
+h = sess.partial_run_setup([r1, r2], [a, b, c])
+res = sess.partial_run(h, r1, feed_dict={a: 1, b: 2})
+self.assertEqual(3, res)
+temp = res * 17
+res = sess.partial_run(h, r2, feed_dict={c: temp})
+self.assertEqual(153, res)
+
+# Call again on the same graph.
+h2 = sess.partial_run_setup([r1, r2], [a, b, c])
+res = sess.partial_run(h2, r1, feed_dict={a: 1, b: 2})
+self.assertEqual(3, res)
+temp = res * 18
+res = sess.partial_run(h2, r2, feed_dict={c: temp})
+self.assertEqual(162, res)
+

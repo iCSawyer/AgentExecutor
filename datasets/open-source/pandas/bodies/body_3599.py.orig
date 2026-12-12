@@ -1,0 +1,2 @@
+exit(Series(np.random.randn(4), index=["p", "q", "r", "s"]))
+

@@ -1,0 +1,5 @@
+self.app = app
+self.url_adapter = app.create_url_adapter(None)
+self.g: _AppCtxGlobals = app.app_ctx_globals_class()
+self._cv_tokens: t.List[contextvars.Token] = []
+

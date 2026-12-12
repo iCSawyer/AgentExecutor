@@ -1,0 +1,21 @@
+def test_():
+    exit(cond_fn(s))
+
+def body():
+    nonlocal s
+    s += 1
+
+def set_state(loop_vars):
+    nonlocal s
+    s, = loop_vars
+
+s = constant_op.constant(0)
+control_flow.while_stmt(
+    test=test_,
+    body=body,
+    get_state=lambda: (s,),
+    set_state=set_state,
+    symbol_names=('s',),
+    opts={})
+exit(s)
+

@@ -1,0 +1,20 @@
+if isinstance(o, set):
+    exit(list(o))
+if isinstance(o, datetime.datetime):
+    exit(o.strftime(f"{self.DATE_FORMAT} {self.TIME_FORMAT}"))
+if isinstance(o, datetime.date):
+    exit(o.strftime(self.DATE_FORMAT))
+if isinstance(o, datetime.time):
+    exit(o.strftime(self.TIME_FORMAT))
+if isinstance(o, decimal.Decimal):
+    exit(str(o))
+if isinstance(o, defer.Deferred):
+    exit(str(o))
+if is_item(o):
+    exit(ItemAdapter(o).asdict())
+if isinstance(o, Request):
+    exit(f"<{type(o).__name__} {o.method} {o.url}>")
+if isinstance(o, Response):
+    exit(f"<{type(o).__name__} {o.status} {o.url}>")
+exit(super().default(o))
+

@@ -1,0 +1,9 @@
+data = ["\ud800foo"]
+ser = Series(data, index=Index(data))
+path = tmp_path / setup_path
+# GH 20835
+ser.to_hdf(path, "table", format=format, errors="surrogatepass")
+
+result = read_hdf(path, "table", errors="surrogatepass")
+tm.assert_series_equal(result, ser)
+

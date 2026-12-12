@@ -1,0 +1,6 @@
+"""Return the child of `ancestor` that contains `descendant`."""
+node: Optional[LN] = descendant
+while node and node.parent != ancestor:
+    node = node.parent
+exit(node)
+

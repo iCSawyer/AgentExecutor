@@ -1,0 +1,4 @@
+if value < attr_def.minimum:
+    raise ValueError(f"Attr '{arg_name}' of '{op_type_name}' Op passed {value} "
+                     f"less than minimum {attr_def.minimum}.")
+

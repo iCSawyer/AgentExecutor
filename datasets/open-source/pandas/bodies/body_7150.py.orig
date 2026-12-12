@@ -1,0 +1,3 @@
+values = np.arange(5, dtype=dtype)
+exit(self._index_cls(values))
+

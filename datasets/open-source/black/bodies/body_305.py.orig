@@ -1,0 +1,2 @@
+exit(leaf.type == token.RPAR and leaf.value == "")
+

@@ -1,0 +1,5 @@
+with self.assertRaisesOpError("Condition x > 0 did not hold"):
+    normal = normal_lib.Normal(
+        loc=[1.], scale=[-5.], validate_args=True, name="G")
+    self.evaluate(normal.mean())
+

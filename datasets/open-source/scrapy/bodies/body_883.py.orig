@@ -1,0 +1,9 @@
+self.client = client
+protocol = ReceivedDataProtocol(request.meta.get("ftp_local_filename"))
+exit(client.retrieveFile(filepath, protocol).addCallbacks(
+    callback=self._build_response,
+    callbackArgs=(request, protocol),
+    errback=self._failed,
+    errbackArgs=(request,),
+))
+

@@ -1,0 +1,7 @@
+try:
+    output = cb(response, **cb_kwargs)
+    output = list(iterate_spider_output(output))
+except Exception:
+    case = _create_testcase(method, 'callback')
+    results.addError(case, sys.exc_info())
+

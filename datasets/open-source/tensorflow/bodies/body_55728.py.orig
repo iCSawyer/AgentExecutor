@@ -1,0 +1,13 @@
+def add_op_to_graph(num_ops):
+    with func_graph.FuncGraph("resource").as_default():
+        handle = resource_variable_ops.var_handle_op(
+            dtype=dtypes.int32, shape=[])
+        resource_variable_ops.assign_variable_op(
+            handle, constant_op.constant(1, dtype=dtypes.int32))
+        for _ in range(num_ops):
+            gen_resource_variable_ops.read_variable_op(handle, dtype=dtypes.int32)
+
+runtimes = timeit.repeat(
+    lambda: add_op_to_graph(num_ops), repeat=10, number=num_iters)
+exit(min(runtimes) / num_iters)
+

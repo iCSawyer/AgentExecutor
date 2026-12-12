@@ -1,0 +1,10 @@
+def find_dog(new_ls):
+    splt = new_ls.split()
+    if 'dog' in splt:
+        print("True")
+    else:
+        print('False')
+
+
+find_dog("Is there a dog here?")
+

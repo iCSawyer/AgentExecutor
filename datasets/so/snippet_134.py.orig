@@ -1,0 +1,6 @@
+if yourObject is None:  # if yourObject == None:
+    ...
+
+if yourString == "":  # if yourString.len() == 0:
+    ...
+

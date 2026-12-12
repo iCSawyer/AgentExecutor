@@ -1,0 +1,10 @@
+expected = set(expected)
+actual = set(str(s) for s in actual)
+self.assertSetEqual(
+    expected, actual, 'for symbol set: %s\n'
+    '  Expected: %s\n'
+    '  Got:      %s\n'
+    '  Missing:  %s\n'
+    '  Extra:    %s\n' % (name.upper(), expected, actual,
+                          expected - actual, actual - expected))
+

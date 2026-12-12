@@ -1,0 +1,32 @@
+def unzip(zipped):
+    """Inverse of built-in zip function.
+    Args:
+        zipped: a list of tuples
+
+    Returns:
+        a tuple of lists
+
+    Example:
+        a = [1, 2, 3]
+        b = [4, 5, 6]
+        zipped = list(zip(a, b))
+
+        assert zipped == [(1, 4), (2, 5), (3, 6)]
+
+        unzipped = unzip(zipped)
+
+        assert unzipped == ([1, 2, 3], [4, 5, 6])
+
+    """
+
+    unzipped = ()
+    if len(zipped) == 0:
+        return unzipped
+
+    dim = len(zipped[0])
+
+    for i in range(dim):
+        unzipped = unzipped + ([tup[i] for tup in zipped], )
+
+    return unzipped
+

@@ -1,0 +1,16 @@
+"""Enable this to use the ``X-Sendfile`` feature, assuming the server supports
+        it, from :func:`~flask.send_file`.
+
+        .. deprecated:: 2.2
+            Will be removed in Flask 2.3. Use ``app.config["USE_X_SENDFILE"]`` instead.
+        """
+import warnings
+
+warnings.warn(
+    "'use_x_sendfile' is deprecated and will be removed in Flask 2.3. Use"
+    " 'USE_X_SENDFILE' in 'app.config' instead.",
+    DeprecationWarning,
+    stacklevel=2,
+)
+exit(self.config["USE_X_SENDFILE"])
+

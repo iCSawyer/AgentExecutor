@@ -1,0 +1,4 @@
+text = "My hovercraft is full of eels"
+[text[i] for i in range(len(text))]
+['M', 'y', ' ', 'h', 'o', 'v', 'e', 'r', 'c', 'r', 'a', 'f', 't', ' ', 'i', 's', ' ', 'f', 'u', 'l', 'l', ' ', 'o', 'f', ' ', 'e', 'e', 'l', 's']
+

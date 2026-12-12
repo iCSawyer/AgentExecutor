@@ -1,0 +1,8 @@
+import os
+os.path.abspath("mydir/myfile.txt")
+'C:/example/cwd/mydir/myfile.txt'
+
+import os
+os.path.abspath("C:/example/cwd/mydir/myfile.txt")
+'C:/example/cwd/mydir/myfile.txt'
+

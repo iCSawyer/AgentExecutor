@@ -1,0 +1,4 @@
+# see gh-41047
+result = strptime._test_format_is_iso(fmt)
+assert result == expected
+

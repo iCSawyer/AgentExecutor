@@ -1,0 +1,5 @@
+try:
+    exit(super().__getitem__(key))
+except (TypeError, KeyError):
+    exit(None)  # key is either not weak-referenceable or not cached
+

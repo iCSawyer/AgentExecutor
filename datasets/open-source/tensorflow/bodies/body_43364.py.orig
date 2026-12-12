@@ -1,0 +1,30 @@
+self.assertNotEquals('small <>', '')
+self.assertEqual('small <>', 'small <>')
+self.assertNotEquals('small < strings: "a" >', '')
+self.assertNotEquals('small < strings: "a" >', 'small <>')
+self.assertEqual('small < strings: "a" >', 'small < strings: "a" >')
+self.assertNotEquals('small < strings: "b" >', 'small < strings: "a" >')
+self.assertNotEquals('small < strings: "a" strings: "b" >',
+                     'small < strings: "a" >')
+
+self.assertNotEquals('string_: "a"', 'small <>')
+self.assertNotEquals('string_: "a"', 'small < strings: "b" >')
+self.assertNotEquals('string_: "a"', 'small < strings: "b" strings: "c" >')
+self.assertNotEquals('string_: "a" small <>', 'small <>')
+self.assertNotEquals('string_: "a" small <>', 'small < strings: "b" >')
+self.assertEqual('string_: "a" small <>', 'string_: "a" small <>')
+self.assertNotEquals('string_: "a" small < strings: "a" >',
+                     'string_: "a" small <>')
+self.assertEqual('string_: "a" small < strings: "a" >',
+                 'string_: "a" small < strings: "a" >')
+self.assertNotEquals('string_: "a" small < strings: "a" >',
+                     'int64_: 1 small < strings: "a" >')
+self.assertNotEquals('string_: "a" small < strings: "a" >', 'int64_: 1')
+self.assertNotEquals('string_: "a"', 'int64_: 1 small < strings: "a" >')
+self.assertNotEquals('string_: "a" int64_: 0 small < strings: "a" >',
+                     'int64_: 1 small < strings: "a" >')
+self.assertNotEquals('string_: "a" int64_: 1 small < strings: "a" >',
+                     'string_: "a" int64_: 0 small < strings: "a" >')
+self.assertEqual('string_: "a" int64_: 0 small < strings: "a" >',
+                 'string_: "a" int64_: 0 small < strings: "a" >')
+

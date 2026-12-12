@@ -1,0 +1,3 @@
+import numpy as np 
+data = np.loadtxt('c:\\1.csv',delimiter=',',skiprows=0)  
+

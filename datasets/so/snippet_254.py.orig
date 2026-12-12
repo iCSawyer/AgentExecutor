@@ -1,0 +1,16 @@
+from datetime import datetime
+
+#your date-and-time object
+# let's supposed it is defined as
+datetime_element = datetime(2020, 7, 10, 12, 56, 54, 324893)
+
+# where
+# datetime_element = datetime(year, month, day, hour, minute, second, milliseconds)
+
+# WHAT YOU WANT: your date-only object
+date_element = datetime_element.date()
+
+print(datetime_element)
+
+print(date_element)
+

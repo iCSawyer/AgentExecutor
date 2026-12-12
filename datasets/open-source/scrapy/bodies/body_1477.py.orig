@@ -1,0 +1,3 @@
+self.handle_httpstatus_all = settings.getbool('HTTPERROR_ALLOW_ALL')
+self.handle_httpstatus_list = settings.getlist('HTTPERROR_ALLOWED_CODES')
+

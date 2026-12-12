@@ -1,0 +1,43 @@
+new_list = old_list.copy()
+
+new_list = old_list[:]
+
+new_list = list(old_list)
+
+import copy
+new_list = copy.copy(old_list)
+
+import copy
+new_list = copy.deepcopy(old_list)
+
+import copy
+
+class Foo(object):
+    def __init__(self, val):
+         self.val = val
+
+    def __repr__(self):
+        return f'Foo({self.val!r})'
+
+foo = Foo(1)
+
+a = ['foo', foo]
+b = a.copy()
+c = a[:]
+d = list(a)
+e = copy.copy(a)
+f = copy.deepcopy(a)
+
+# edit orignal list and instance 
+a.append('baz')
+foo.val = 5
+
+print(f'original: {a}\nlist.copy(): {b}\nslice: {c}\nlist(): {d}\ncopy: {e}\ndeepcopy: {f}')
+
+original: ['foo', Foo(5), 'baz']
+list.copy(): ['foo', Foo(5)]
+slice: ['foo', Foo(5)]
+list(): ['foo', Foo(5)]
+copy: ['foo', Foo(5)]
+deepcopy: ['foo', Foo(1)]
+

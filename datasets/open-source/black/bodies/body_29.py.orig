@@ -1,0 +1,43 @@
+"""Split line into many lines, starting with the first matching bracket pair.
+
+    Note: this usually looks weird, only use this for function definitions.
+    Prefer RHS otherwise.  This is why this function is not symmetrical with
+    :func:`right_hand_split` which also handles optional parentheses.
+    """
+tail_leaves: List[Leaf] = []
+body_leaves: List[Leaf] = []
+head_leaves: List[Leaf] = []
+current_leaves = head_leaves
+matching_bracket: Optional[Leaf] = None
+for leaf in line.leaves:
+    if (
+        current_leaves is body_leaves
+        and leaf.type in CLOSING_BRACKETS
+        and leaf.opening_bracket is matching_bracket
+        and isinstance(matching_bracket, Leaf)
+    ):
+        ensure_visible(leaf)
+        ensure_visible(matching_bracket)
+        current_leaves = tail_leaves if body_leaves else head_leaves
+    current_leaves.append(leaf)
+    if current_leaves is head_leaves:
+        if leaf.type in OPENING_BRACKETS:
+            matching_bracket = leaf
+            current_leaves = body_leaves
+if not matching_bracket:
+    raise CannotSplit("No brackets found")
+
+head = bracket_split_build_line(
+    head_leaves, line, matching_bracket, component=_BracketSplitComponent.head
+)
+body = bracket_split_build_line(
+    body_leaves, line, matching_bracket, component=_BracketSplitComponent.body
+)
+tail = bracket_split_build_line(
+    tail_leaves, line, matching_bracket, component=_BracketSplitComponent.tail
+)
+bracket_split_succeeded_or_raise(head, body, tail)
+for result in (head, body, tail):
+    if result:
+        exit(result)
+

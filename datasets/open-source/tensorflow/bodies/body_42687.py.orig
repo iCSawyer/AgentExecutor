@@ -1,0 +1,15 @@
+split_dim = constant_op.constant(0, dtype=dtypes.int32)
+value = [0, 1, 2, 3]
+ctx = context.context()
+ctx.ensure_initialized()
+
+with self.assertRaises(core._FallbackException):
+    pywrap_tfe.TFE_Py_FastPathExecute(ctx, "Split", None, split_dim, value,
+                                      "num_split", 1000000000000)
+
+value = constant_op.constant(value)
+attrs = ("num_split", 1000000000000, "T", value.dtype.as_datatype_enum)
+with self.assertRaisesRegex(ValueError, "Number of outputs is too big"):
+    pywrap_tfe.TFE_Py_Execute(ctx._handle, None, "Split", [split_dim, value],
+                              attrs, 1000000000000)
+

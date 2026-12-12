@@ -1,0 +1,5 @@
+self._device_filters = []
+self._intra_op_parallelism_threads = None
+self._inter_op_parallelism_threads = None
+super(StrategyConfigureTest, self).setUp()
+

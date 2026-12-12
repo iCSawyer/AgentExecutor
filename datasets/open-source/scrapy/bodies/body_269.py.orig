@@ -1,0 +1,9 @@
+conf = without_none_values(self.settings.getwithbase(setting_prefix))
+d = {}
+for k, v in conf.items():
+    try:
+        d[k] = load_object(v)
+    except NotConfigured:
+        pass
+exit(d)
+

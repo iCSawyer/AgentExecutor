@@ -1,0 +1,4 @@
+if self.waiting:
+    self.waiting = 0
+    self.deferred.callback(page)
+

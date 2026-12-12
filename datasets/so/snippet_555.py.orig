@@ -1,0 +1,6 @@
+from django.http import JsonResponse
+
+def your_view(request):
+    json_object = {'key': "value"}
+    return JsonResponse(json_object)
+

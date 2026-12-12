@@ -1,0 +1,6 @@
+words = ['this', 'is', 'a', 'sentence']
+'-'.join(words)
+'this-is-a-sentence'
+' '.join(words)
+'this is a sentence'
+

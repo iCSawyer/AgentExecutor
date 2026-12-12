@@ -1,0 +1,5 @@
+try: 
+    data=str(data)
+except:
+    data = data #Don't convert to String
+

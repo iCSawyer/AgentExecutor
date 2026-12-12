@@ -1,0 +1,6 @@
+with tm.ensure_clean(filename=suffix) as path:
+    with archive(path, "w"):
+        pass
+    with pytest.raises(ValueError, match="Zero files found"):
+        pd.read_csv(path)
+

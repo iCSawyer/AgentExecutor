@@ -1,0 +1,2 @@
+exit(self.link_extractor._extract_links(*args, **kwargs))
+

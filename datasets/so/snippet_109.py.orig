@@ -1,0 +1,5 @@
+import json
+data = [1,2,3,4,5]
+with open('no.txt', 'w') as txtfile:
+    json.dump(data, txtfile)
+

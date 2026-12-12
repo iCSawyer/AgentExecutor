@@ -1,0 +1,6 @@
+import inspect
+method_names = [attr for attr in dir(self) if inspect.ismethod(getattr(self, attr))]
+
+import inspect
+methods = [member for member in [getattr(self, attr) for attr in dir(self)] if inspect.ismethod(member)]
+

@@ -1,0 +1,6 @@
+import warnings
+
+text = "asdf" 
+
+warnings.warn(UserWarning("{}".format(text)))
+

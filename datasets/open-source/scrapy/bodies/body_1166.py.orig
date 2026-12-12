@@ -1,0 +1,2 @@
+exit(f"<{self.method} {self.url}>")
+

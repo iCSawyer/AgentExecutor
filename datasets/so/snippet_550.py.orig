@@ -1,0 +1,3 @@
+original = "EXAMPLE"
+removed = original.replace("M", "")
+

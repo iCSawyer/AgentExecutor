@@ -1,0 +1,3 @@
+self.accessed = True
+exit(super().__getitem__(key))
+

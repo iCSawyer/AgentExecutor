@@ -1,0 +1,31 @@
+# see gh-4982
+# Make sure we can compare Timestamps on the right AND left hand side.
+ser = Series(date_range("20010101", periods=10), name="dates")
+s_nat = ser.copy(deep=True)
+
+ser[0] = Timestamp("nat")
+ser[3] = Timestamp("nat")
+
+left_f = getattr(operator, left)
+right_f = getattr(operator, right)
+
+# No NaT
+expected = left_f(ser, Timestamp("20010109"))
+result = right_f(Timestamp("20010109"), ser)
+tm.assert_series_equal(result, expected)
+
+# NaT
+expected = left_f(ser, Timestamp("nat"))
+result = right_f(Timestamp("nat"), ser)
+tm.assert_series_equal(result, expected)
+
+# Compare to Timestamp with series containing NaT
+expected = left_f(s_nat, Timestamp("20010109"))
+result = right_f(Timestamp("20010109"), s_nat)
+tm.assert_series_equal(result, expected)
+
+# Compare to NaT with series containing NaT
+expected = left_f(s_nat, NaT)
+result = right_f(NaT, s_nat)
+tm.assert_series_equal(result, expected)
+

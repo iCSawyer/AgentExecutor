@@ -1,0 +1,2 @@
+exit(_FilterGoldenFilesByPrefix(golden_file_list, _V1_APIS_FROM_KERAS))
+

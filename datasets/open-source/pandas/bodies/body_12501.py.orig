@@ -1,0 +1,5 @@
+try:
+    exit(_remove_whitespace(x))
+except AttributeError:
+    exit(x)
+

@@ -1,0 +1,11 @@
+# Error is readable, but does not match strings correctly.
+with self.assertRaisesRegex(ValueError, ''):
+
+    @def_function.function(
+        input_signature=[tensor_spec.TensorSpec(None, dtypes.int32)])
+    def foo(x):
+        rts = DynamicRaggedShape._from_inner_shape(x)
+        rts._as_row_partitions()
+
+    foo([3, 7, 5])
+

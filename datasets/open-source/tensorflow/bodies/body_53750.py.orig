@@ -1,0 +1,13 @@
+"""Execute the test in async mode and sync mode."""
+
+@parameterized.named_parameters([("Async", True), ("", False)])
+@functools.wraps(f)
+def decorator(self, async_mode, *args, **kwargs):
+    if async_mode:
+        with context.execution_mode(context.ASYNC):
+            f(self, *args, **kwargs)
+    else:
+        with context.execution_mode(context.SYNC):
+            f(self, *args, **kwargs)
+exit(decorator)
+

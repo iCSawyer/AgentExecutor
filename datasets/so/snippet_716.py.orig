@@ -1,0 +1,4 @@
+items = ['foo', 'bar', 'baz']
+print(*items, sep='+')
+foo+bar+baz
+

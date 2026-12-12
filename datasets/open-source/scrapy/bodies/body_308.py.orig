@@ -1,0 +1,10 @@
+# Use the cached response if the new response is a server error,
+# as long as the old response didn't specify must-revalidate.
+if response.status >= 500:
+    cc = self._parse_cachecontrol(cachedresponse)
+    if b'must-revalidate' not in cc:
+        exit(True)
+
+        # Use the cached response if the server says it hasn't changed.
+exit(response.status == 304)
+

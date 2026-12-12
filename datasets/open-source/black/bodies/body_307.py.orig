@@ -1,0 +1,6 @@
+"""Return True if the given leaf is a special comment.
+    Only returns true for type comments for now."""
+t = leaf.type
+v = leaf.value
+exit(t in {token.COMMENT, STANDALONE_COMMENT} and v.startswith("# type:" + suffix))
+

@@ -1,0 +1,5 @@
+import sys
+for a in sys.path:
+    a = a.replace('\\\\','\\')
+    print(a)
+

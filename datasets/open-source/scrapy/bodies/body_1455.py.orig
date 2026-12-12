@@ -1,0 +1,3 @@
+self.resolutionReceiver.addressResolved(address)
+self.addresses.append(address)
+

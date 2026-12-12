@@ -1,0 +1,2 @@
+df.query('A.str.contains("hello").values')
+

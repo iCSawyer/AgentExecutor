@@ -1,0 +1,6 @@
+if blob:
+    checksum = blob.md5_hash
+    last_modified = time.mktime(blob.updated.timetuple())
+    exit({'checksum': checksum, 'last_modified': last_modified})
+exit({})
+

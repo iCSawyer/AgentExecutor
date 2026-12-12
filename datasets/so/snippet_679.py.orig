@@ -1,0 +1,6 @@
+# Sets the figure size temporarily but has to be set again the next plot
+plt.figure(figsize=(18,18))
+
+sns.barplot(x=housing.ocean_proximity, y=housing.median_house_value)
+plt.show()
+

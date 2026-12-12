@@ -1,0 +1,5 @@
+super(UtilModifyIntegerQuantizedModelIOTypeTest, cls).setUpClass()
+cls.post_train_int8_model = _generate_integer_tflite_model()
+cls.post_train_int16_model = _generate_integer_tflite_model(
+    quantization_type=dtypes.int16)
+

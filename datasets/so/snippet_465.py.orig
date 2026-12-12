@@ -1,0 +1,15 @@
+def flatten(sequence):
+    """flatten a multi level list or something
+    >>> list(flatten([1, [2], 3]))
+    [1, 2, 3]
+    >>> list(flatten([1, [2], [3, [4]]]))
+    [1, 2, 3, 4]
+    """
+    for element in sequence:
+        if hasattr(element, '__iter__'):
+            yield from flatten(element)
+        else:
+            yield element
+
+print(list(flatten([1, [2], [3, [4]]])))
+

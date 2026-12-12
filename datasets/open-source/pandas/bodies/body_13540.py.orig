@@ -1,0 +1,15 @@
+result = df_with_symbols.to_latex()  # default: escape=True
+expected = _dedent(
+    r"""
+            \begin{tabular}{lll}
+            \toprule
+             & co\$e\textasciicircum x\$ & co\textasciicircum l1 \\
+            \midrule
+            a & a & a \\
+            b & b & b \\
+            \bottomrule
+            \end{tabular}
+            """
+)
+assert result == expected
+
